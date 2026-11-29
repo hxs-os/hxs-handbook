@@ -63,6 +63,25 @@ Get a list of files installed by a package:
 xpt -tp hello
 ```
 
+### 1.6 List Installed Packages
+
+List the packages currently installed in the system using the `-l` flag (list):
+
+```sh
+xpt -l
+```
+
+The output should be similar to this:
+
+```
+PACKAGE              VERSION
+------------------------------
+  pkg1                 0.62.4
+  pkg2                 1.15
+  pkg3                 4.14
+>> 3 packages installed
+```
+
 ## 2. Networking
 
 > [!NOTE]
@@ -75,7 +94,9 @@ This file is used to specify which remote repositories `xpt` must fetch to retri
 **Example `/etc/xpt.d/index`**:
 
 ```
+
 https://main.hxs.juanvel400.com/archive/26a3/x86_64
+
 ```
 
 ### 2.2 Synchronizing Repositories

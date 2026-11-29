@@ -8,10 +8,36 @@ The HxS PackageTracker is a growing tree of `ebs(5)` formulae, describing how to
 
 PackageTracker is inspired by [`void-packages`](https://github.com/void-linux/void-packages), [the FreeBSD ports tree](https://github.com/freebsd/freebsd-ports), and, loosely, the [Arch User Repository](https://aur.archlinux.org).
 
-> [!IMPORTANT]
-> Most formulae assume the presence of a native compilation toolchain, which is not included in the binary repositories, the user is expected to bootstrap their own, using the `x86_64-hxs-linux-musl` triple.
-
 > The PackageTracker Git Repository is available in GitHub as [hxs-os/hxs-packagetracker](https://github.com/hxs-os/hxs-packagetracker)
+
+## Foreword
+
+**Programs & Packages**:
+
+- `xpt(8)` from `xpt`
+- `base-devel`
+
+The `base-devel` meta-package installs build dependencies, fundamental for building most formulae.
+
+Install `base-devel` with `xpt(8)`:
+
+```sh
+xpt -in base-devel
+```
+
+Other packages used while building are:
+
+- `meson` and `ninja` (`samurai`)
+- `python`, `lua`, `perl`
+- `autoconf`, `automake`, `libtool`
+- `git`
+- `gperf`, `gawk` / `awk`, `file`, etc.
+
+These packages are commonly needed, depending on the formula.
+
+> [!NOTE]
+>
+> The `cmake` build system has not yet been ported to HxS, and the `perl` Programming Language is not distributed through the binary repositories.
 
 ## 1. Getting the PackageTracker Tree
 
@@ -20,7 +46,7 @@ PackageTracker is inspired by [`void-packages`](https://github.com/void-linux/vo
 - `git(1)` from `git`
 
 > [!NOTE]
-> Most HxS systems are expected to have a copy of PackageTracker available in `/usr/tracker`
+> Most HxS systems are expected to have a copy of PackageTracker available in `/usr/tracker`, similarly to `/usr/ports` in FreeBSD.
 
 As `root`, use `git(1)` to clone the PackageTracker tree into `/usr/tracker`:
 
@@ -40,7 +66,7 @@ git clone https://github.com/hxs-os/hxs-packagetracker.git /usr/tracker
 Use `find(1)` and `grep(1)` to look up formulae in the tree:
 
 ```sh
-find /usr/tracker -type f -name "*.ebs" | grep -F -e "<name>"
+find /usr/tracker -type f -name "*.ebs" | grep -F -e "name"
 ```
 
 > [!TIP]
@@ -113,9 +139,9 @@ Certain builds, such as kernels, might benefit from persistence or incremental b
 export EBS_FORCE_DOWNLOAD=true
 
 # preserve the build directory
-export EBS_RESUME=/usr/src/<package>-<version>
+export EBS_RESUME=/usr/src/package-version
 
-# skip cleanup
+# skip cleanup of the build directory
 export EBS_SKIP_CLEANUP=true
 
 ebs build /usr/tracker/<name>/<name>-<version>.ebs

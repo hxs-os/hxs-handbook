@@ -2,6 +2,10 @@
 
 This is the HxS Handbook, documenting the HxS Operating System's functionality, configuration, and usage.
 
+> [!IMPORTANT]
+>
+> The HxS Handbook is largely unfinished, prone to innaccuracies, inconsistencies, typos, and potentially misleading information.
+
 ## 1. What is HxS?
 
 HxS is a `musl`-based Linux distribution for x86_64 UEFI machines, built around its own collection of first-class packages, while additionally providing GNU and [suckless](https://suckless.org) packages for compatibility and reliability.
@@ -40,9 +44,9 @@ Previous versions of HxS are pinned. They may receive security updates and do no
 
 ## 5. License
 
-Copyright (c) 2026 juanvel400 [<me@juanvel400.com>](mailto:me@juanvel400.com).
+**Copyright (c) 2026 juanvel400 [<me@juanvel400.com>](mailto:me@juanvel400.com).**
 
-Licensed under [CC-BY-4.0](https://spdx.org/licenses/CC-BY-4.0.html).
+The HxS Handbook is licensed under [Creative Commons Attribution 4.0 International (`CC-BY-4.0`)](https://spdx.org/licenses/CC-BY-4.0.html).
 
 > Code snippets authored for this handbook are also available under [0BSD](https://spdx.org/licenses/0BSD.html).
 
@@ -55,9 +59,20 @@ mounting /run
 mounting /tmp
 mounting /dev/pts
 mounting /dev/shm
-runlevel: 4
+runlevel: 3
 
-HxS 26a3 (x86_64)
+   OpenRC 0.64.1 is starting up HxS (x86_64)
+
+ * /proc is already mounted                 [ ok ]
+ * Caching service dependencies             [ ok ]
+ * Mounting debug filesystem ...            [ ok ]
+ * Mounting trace filesystem ...            [ ok ]
+ * Mounting config filesystem ...           [ ok ]
+ * Mounting efivarfs filesystem ...         [ ok ]
+ * Remounting devtmpfs on /dev ...          [ ok ]
+ * Mounting /dev/mqueue ...                 [ ok ]
+ * Starting dhcpcd ...                      [ ok ]
+
 hxs login: root
 Password:
  _   _       ____    ____   __         _____

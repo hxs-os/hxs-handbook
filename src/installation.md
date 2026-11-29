@@ -151,7 +151,7 @@ HxS provides several sets, predefined collections of packages that compose a bas
 
 This set provides first-class HxS packages, including `pxbase`, a core user utilities implementation, and `adam`, a sysvinit-compatible init system.
 
-This set is experimental, as the projects it depends on are still experimental and prone to breaking.
+This set is experimental, as the projects it depends on are early and prone to breaking.
 
 #### 3.1.2 The GNU Set (`gnu`)
 
@@ -266,7 +266,7 @@ chsh -s /bin/dash root # or /bin/bash
 > [!IMPORTANT]
 > Minimal sets ship with a static version of the `xpt` package, this is a trimmed-down version of `xpt` that lacks the networking subsystem entirely. Minimal sets can skip this section.
 >
-> The complete version of `xpt` depends on: `libarchive`, `openssl`, `zstd`, `pkgconf`, `zlib`, `xz`, `bzip2`, `sqlite3`, and `musl`.
+> The complete version of `xpt` depends on: `libarchive`, `openssl`, `zstd`, `zlib`, `xz`, `bzip2`, `sqlite3`, and `musl`.
 >
 > To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](installation.md#6-reboot). Then, use the following commands to refresh the Package Database, uninstall `xpt.static`, and install `xpt`:
 >
@@ -523,4 +523,4 @@ Some users may benefit from the [Post-Install Recommendations](./post-install.md
 
 You may want to familiarize yourself with [the HxS PackageTracker](./packagetracker.md) or the system's [Initialization & Service Management](./init-and-services.md).
 
-Adittionally, the [Wayland](./wayland.md) chapter outlines how to setup a mildly complete graphical environment in an HxS system.
+Additionally, the [Wayland](./wayland.md) chapter outlines how to setup a mildly complete graphical environment in an HxS system.

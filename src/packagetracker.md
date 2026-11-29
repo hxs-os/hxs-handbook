@@ -30,7 +30,7 @@ Other packages used while building are:
 - `meson` and `ninja` (`samurai`)
 - `python`, `lua`, `perl`
 - `autoconf`, `automake`, `libtool`
-- `git`
+- `git`, `cmake`
 - `gperf`, `gawk` / `awk`, `file`, etc.
 
 These packages are commonly needed, depending on the formula.

@@ -280,11 +280,14 @@ chsh -s /bin/dash root # or /bin/bash
 
 The newly installed system does not provide any repositories, nor does it have a configured `xpt(8)`.
 
-Similarly to [1.2 XPT](installation.md#12-xpt), write the `26a3` main repository in `/etc/xpt.d/index`:
+Write the `26a3` main repository in `/etc/xpt.d/index`:
 
 ```sh
 echo "https://main.hxs.juanvel400.com/archive/26a3/x86_64" >/etc/xpt.d/index
 ```
+
+> [!TIP]
+> Other main repositories are available, as shown in [Post-Install Recommendations # 2. The HxS Binary Repositories ](./post-install.md#2-the-hxs-binary-repositories).
 
 Synchronize the `xpt(8)` Package Database:
 
@@ -358,12 +361,64 @@ vim /etc/inittab
 > xpt -in vim
 > ```
 
-### 4.6 System Networking
+### 4.6 OpenRC
+
+**Programs & Packages**:
+
+- `xpt(8)` from `xpt`
+
+> [!NOTE]
+> [System Initialization & Service Management # 2. Service Management](./init-and-services.md#2-service-management) describes the usage and configuration of OpenRC more thoroughly, this section is designed only to guide the user through installing and configuring OpenRC.
+
+As described in [System Initialization & Service Management # 2. Service Management](./init-and-services.md#2-service-management). The `openrc` package provides a dependency-based service manager.
+
+Install with `xpt(8)`:
+
+```sh
+xpt -in openrc
+```
+
+#### 4.6.1 Integrating with `adam`
+
+Add the following entries to `/etc/inittab`:
+
+```inittab
+si::sysinit:/usr/sbin/openrc sysinit
+rc::wait:/usr/sbin/openrc boot
+de:2345:wait:/usr/sbin/openrc default
+sn:S:wait:/usr/sbin/openrc single
+rb::reboot:/usr/sbin/openrc reboot
+st::shutdown:/usr/sbin/openrc shutdown
+```
+
+#### 4.6.2 Device Manager
+
+**Programs & Packages**:
+
+- `eudev`
+- `rc-update(8)` from `openrc`
+- `xpt(8)` from `xpt`
+
+The `eudev` package provides a standalone device manager, install with `xpt(8)`:
+
+```sh
+xpt -in eudev
+```
+
+Enable at boot using `rc-update(8)`:
+
+```sh
+rc-update add udev sysinit
+rc-update add udev-trigger sysinit
+```
+
+### 4.7 System Networking
 
 **Programs & Packages**:
 
 - `adam(8)` from `adam`
 - `dhcpcd(8)` from `dhcpcd`
+- `rc-update(8)` from `openrc`
 
 To identify the system in the network, `adam(8)` reads the `/etc/hostname` file and sets its contents as the system's hostname.
 
@@ -374,16 +429,13 @@ echo "hxs" >/etc/hostname
 ```
 
 > [!TIP]
-> To execute the DHCP client (`dhcpcd(8)`) on boot, append the following line to `inittab`
+> To execute the DHCP client (`dhcpcd(8)`) on boot, enable the service with `rc-update(8)`
 >
-> ```inittab
-> dhcp:2345:respawn:/sbin/dhcpcd -B
+> ```sh
+> rc-update add dhcpcd default
 > ```
->
-> > [!WARNING]
-> > It is preferred to use `openrc` to handle `dhcpcd(8)` execution, as outlined in [System Initialization & Service Management # 2.2.1 Enabling Services](./init-and-services.md#221-enabling--disabling-services).
 
-### 4.7 The Filesystem Table
+### 4.8 The Filesystem Table
 
 **Programs & Packages**:
 
@@ -408,7 +460,7 @@ UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none swap sw 0 0
 # /usr/swap0 none swap sw 0 0
 ```
 
-### 4.8 Timezone And The Hardware Clock
+### 4.9 Timezone And The Hardware Clock
 
 **Programs & Packages**:
 

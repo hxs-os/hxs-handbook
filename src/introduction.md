@@ -44,7 +44,7 @@ Previous versions of HxS are pinned. They may receive security updates and do no
 
 ## 5. License
 
-**Copyright (c) 2026 juanvel400 [<me@juanvel400.com>](mailto:me@juanvel400.com).**
+**Copyright (c) 2026 juanvel400 ([me@juanvel400.com](mailto:me@juanvel400.com)).**
 
 The HxS Handbook is licensed under [Creative Commons Attribution 4.0 International (`CC-BY-4.0`)](https://spdx.org/licenses/CC-BY-4.0.html).
 

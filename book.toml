@@ -7,3 +7,5 @@ src = "src"
 [output.html]
 
 additional-css = ["theme/logo.css"]
+
+[output.linkcheck2]

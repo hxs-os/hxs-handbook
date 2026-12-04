@@ -167,13 +167,13 @@ This set uses packages from the [`suckless`](https://suckless.org/) Project, whi
 
 #### 3.1.4 The Minimal Set (`minimal`)
 
-The Minimal Set is a trimmed-down version of [Standard](installation.md#311-the-standard-set-standard), using statically-linked builds of `pxbase`, `adam`, and `xpt`, and featuring a reduced base package set.
+The Minimal Set is a trimmed-down version of [Standard](./installation.md#311-the-standard-set-standard), using statically-linked builds of `pxbase`, `adam`, and `xpt`, and featuring a reduced base package set.
 
 This set is designed for minimal containers, embedded systems, or rescue environments where size is a major priority.
 
 #### 3.1.5 The Suckless-Minimal Set (`suckless-minimal`)
 
-This set is a trimmed-down version of the [Suckless](installation.md#313-the-suckless-set-suckless) Set. Similarly to the [Minimal](installation.md#314-the-minimal-set-minimal) Set, the Suckless-Minimal set uses statically-linked builds of `sbase`, `ubase`, `sinit`, and `xpt`.
+This set is a trimmed-down version of the [Suckless](./installation.md#313-the-suckless-set-suckless) Set. Similarly to the [Minimal](./installation.md#314-the-minimal-set-minimal) Set, the Suckless-Minimal set uses statically-linked builds of `sbase`, `ubase`, `sinit`, and `xpt`.
 
 ### 3.2 Subsets
 
@@ -239,22 +239,33 @@ ecw /mnt
 
 - `bash(1)` from `bash`
 - `dash(1)` from `dash`
+- `mksh(1)` from `mksh`
 - `chsh(1)` from `util-linux`
 - `ln(1)` from the `system:coreutils` provider (`coreutils`, `sbase`, `pxbase`)
 
 > [!NOTE]
-> All sets use the `dash(1)` shell, except for the `gnu` set, which uses `bash(1)`
+> The following is a table of shells used by each set, configure the following commands according to the shell in use.
+>
+> | set                | shell     | package       |
+> | ------------------ | --------- | ------------- |
+> | `standard`         | `dash(1)` | `dash`        |
+> | `minimal`          | `dash(1)` | `dash.static` |
+> | `suckless-minimal` | `dash(1)` | `dash.static` |
+> | `suckless`         | `mksh(1)` | `mksh`        |
+> | `gnu`              | `bash(1)` | `bash`        |
+>
+> The `shush`, `shush.static`, and `zsh` packages provide alternative shells.
 
 For compatibility with most scripts, symlink the installed shell to `/bin/sh` using `ln(1)`:
 
 ```sh
-ln -sf dash /bin/sh # or `ln -sf bash /bin/sh` for the gnu set
+ln -sf dash /bin/sh
 ```
 
 Set the `root` user's shell using `chsh(1)`:
 
 ```sh
-chsh -s /bin/dash root # or /bin/bash
+chsh -s /bin/dash root
 ```
 
 ### 4.3 The Package Manager
@@ -268,7 +279,7 @@ chsh -s /bin/dash root # or /bin/bash
 >
 > The complete version of `xpt` depends on: `libarchive`, `openssl`, `zstd`, `zlib`, `xz`, `bzip2`, `sqlite3`, and `musl`.
 >
-> To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](installation.md#6-reboot). Then, use the following commands to refresh the Package Database, uninstall `xpt.static`, and install `xpt`:
+> To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](./installation.md#6-reboot). Then, use the following commands to refresh the Package Database, uninstall `xpt.static`, and install `xpt`:
 >
 > ```sh
 > xpt -d /mnt -s
@@ -276,7 +287,7 @@ chsh -s /bin/dash root # or /bin/bash
 > xpt -d /mnt -in xpt
 > ```
 >
-> Then, return to the chroot using `ecw(8)` as outlined in [4.1 Entering the Base System](installation.md#41-entering-the-base-system)
+> Then, return to the chroot using `ecw(8)` as outlined in [4.1 Entering the Base System](./installation.md#41-entering-the-base-system)
 
 The newly installed system does not provide any repositories, nor does it have a configured `xpt(8)`.
 

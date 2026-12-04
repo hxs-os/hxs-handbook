@@ -35,10 +35,6 @@ Other packages used while building are:
 
 These packages are commonly needed, depending on the formula.
 
-> [!NOTE]
->
-> The `cmake` build system has not yet been ported to HxS, and the `perl` Programming Language is not distributed through the binary repositories.
-
 ## 1. Getting the PackageTracker Tree
 
 **Programs & Packages**:

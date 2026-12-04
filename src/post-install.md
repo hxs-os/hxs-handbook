@@ -45,10 +45,8 @@ HxS provides several official binary package repositories:
 - `https://main.hxs.juanvel400.com/archive/latest/x86_64`: A link to the current living release
 - `https://main.hxs.juanvel400.com/archive/stable/x86_64`: A link to the last frozen release
 
-The last frozen HxS release is `26a2`, whereas the current ("living") HxS release is `26a3`.
-
 > [!NOTE]
-> The [Installation Guide](./installation.md) sets `https://main.hxs.juanvel400.com/archive/26a3/x86_64` as the main `xpt` repository, however, certain setups may benefit from being in the bleeding-edge with `https://main.hxs.juanvel400.com/x86_64`.
+> The [Installation Guide](./installation.md) sets `https://main.hxs.juanvel400.com/archive/VERSION/x86_64` as the main `xpt` repository, however, certain setups may benefit from being in the bleeding-edge with `https://main.hxs.juanvel400.com/x86_64`.
 
 ## 3. The HxS Build System
 

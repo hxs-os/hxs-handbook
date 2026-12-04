@@ -1,5 +1,7 @@
 # Summary
 
+[Preface](./preface.md)
+
 - [Introduction](./introduction.md)
 - [HxS Version](./version.md)
 - [Getting HxS](./getting-hxs.md)

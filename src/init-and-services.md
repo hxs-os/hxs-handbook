@@ -29,7 +29,7 @@ su:S:respawn:/bin/sh
 fs:123456S:sysinit:/usr/sbin/fsck -a
 
 # mount fstab(5)
-ma:123456S:sysinit:/usr/sbin/mount -a
+ma:123456S:sysinit:/usr/bin/mount -a
 
 # run ttys
 tty1:235:respawn:/usr/sbin/agetty -J tty1 linux

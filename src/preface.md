@@ -106,7 +106,10 @@ runlevel: 3
  * Remounting devtmpfs on /dev ...          [ ok ]
  * Mounting /dev/mqueue ...                 [ ok ]
  * Starting dhcpcd ...                      [ ok ]
+ * Starting udev ...                        [ ok ]
+ * Starting udev-trigger ...                [ ok ]
 
+HxS 26a3 (x86_64)
 hxs login: root
 Password:
  _   _       ____    ____   __         _____

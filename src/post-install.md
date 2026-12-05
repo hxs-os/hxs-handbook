@@ -40,13 +40,12 @@ chmod 0400 /etc/doas.conf
 
 HxS provides several official binary package repositories:
 
-- `https://main.hxs.juanvel400.com/x86_64`: Bleeding-edge packages, prone to breaking
 - `https://main.hxs.juanvel400.com/archive/VERSION/x86_64`: A specific version repository
-- `https://main.hxs.juanvel400.com/archive/latest/x86_64`: A link to the current living release
+- `https://main.hxs.juanvel400.com/archive/living/x86_64`: A link to the current living release, bleeding-edge branch
 - `https://main.hxs.juanvel400.com/archive/stable/x86_64`: A link to the last frozen release
 
 > [!NOTE]
-> The [Installation Guide](./installation.md) sets `https://main.hxs.juanvel400.com/archive/VERSION/x86_64` as the main `xpt` repository, however, certain setups may benefit from being in the bleeding-edge with `https://main.hxs.juanvel400.com/x86_64`.
+> The [Installation Guide](./installation.md) sets `https://main.hxs.juanvel400.com/archive/VERSION/x86_64` as the main `xpt` repository, however, certain setups may benefit from being in the bleeding-edge with `https://main.hxs.juanvel400.com/archive/living/x86_64`.
 
 ## 3. The HxS Build System
 

@@ -1,6 +1,6 @@
 # HxS Version
 
-This Handbook describes version `26a3` of HxS.
+This Handbook describes HxS version `26a3`, codenamed `Roses`.
 
 > [!NOTE]
 > `26a3` is still a living release, as described in [Introduction # 4. Release Model](./introduction.md#4-release-model).

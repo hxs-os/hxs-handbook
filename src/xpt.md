@@ -95,7 +95,7 @@ This file is used to specify which remote repositories `xpt` must fetch to retri
 
 ```
 
-https://main.hxs.juanvel400.com/archive/26a3/x86_64
+https://main.hxs.juanvel400.com/archive/living/x86_64
 
 ```
 

@@ -24,7 +24,7 @@ The [Getting HxS](./getting-hxs.md) chapter describes various methods of obtaini
 
 HxS uses a rather unconventional release model similar to [Debian GNU/Linux](https://debian.org) and [Arch Linux](https://archlinux.org).
 
-The `living` (`latest`) channel provides the latest versions of the HxS packages, following upstream closely. It is used to test and experiment with package releases, and is prone to breaking. Packages are not backported with security fixes; you get what upstream ships.
+The `living` channel provides the latest versions of the HxS packages, following upstream closely. It is used to test and experiment with package releases, and is prone to breaking. Packages are not backported with security fixes; you get what upstream ships.
 
 `living` is analogous to the Arch Linux Release Model, since both are bleeding-edge.
 

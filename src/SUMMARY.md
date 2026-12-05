@@ -21,6 +21,11 @@
 - [System Initialization & Service Management](./init-and-services.md)
 - [System Recovery](./recovery.md)
 
-# Appendix
+# Packager's Manual
 
-- [HxS Compared to other Operating Systems](./comparison.md)
+- [Introduction to the Packager's Manual](./packager/introduction.md)
+- [Building Packages](./packager/building.md)
+
+---
+
+[HxS Compared to other Operating Systems](./comparison.md)

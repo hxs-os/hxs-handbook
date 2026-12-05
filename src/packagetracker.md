@@ -128,7 +128,7 @@ View the `ebs(5)` manual page and use `/usr/share/xpt/examples/ebs.formula` as a
 
 - `ebs(1)` from `xpt`
 
-Certain builds, such as kernels, might benefit from persistence or incremental builds.
+Certain builds, such as kernels or firmware, might benefit from persistence or incremental builds.
 
 ```sh
 # force downloads even when resuming a build

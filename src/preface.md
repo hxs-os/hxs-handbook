@@ -34,7 +34,9 @@ The eighth chapter, [8. Using Wayland](./wayland.md), installs a Wayland-based G
 
 [10. System Recovery](./recovery.md) outlines a simple way to create a recovery disk, useful to recover an HxS installation.
 
-Finally, [11. HxS Compared to Other Operating Systems](./comparison.md) draws a comparison between HxS and other operating systems.
+The Packager's Manual, starting with [11. Introduction to the Packager's Manual](./packager/introduction.md), explains how to work with the HxS packagement architecture, that is, repositories, packages, builds, and formulae.
+
+Finally, [HxS Compared to Other Operating Systems](./comparison.md) draws a comparison between HxS and other operating systems.
 
 ## 3. Conventions Used in This Book
 

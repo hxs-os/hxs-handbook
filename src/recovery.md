@@ -20,8 +20,7 @@ hxsbootstrap \
     -x \
     -d ./rootfs.recovery \
     -s gnu \
-    -S efi \
-    -v 26a3
+    -S efi
 ```
 
 The packages provided by the `gnu` set should be able to satisfy most necessities of the recovery environment.
@@ -65,7 +64,7 @@ ln -sf usr/sbin/adam ./rootfs.recovery/init
 - `gzip(1)` from `gzip`
 - `find(1)` from `findutils`
 
-Since there is no root disk to mount, the kernel will load an archive named `initramfs`, this archive contains the root filesystem previously built in [1.1 Bootstrapping HxS](recovery.md#11-bootstrapping-hxs), which the kernel will unpack into memory and use as root.
+Since there is no root disk to mount, the kernel will load an archive named `initramfs`, this archive contains the root filesystem previously built in [1.1 Bootstrapping HxS](./recovery.md#11-bootstrapping-hxs), which the kernel will unpack into memory and use as root.
 
 Use `find(1)` to list all files in the root filesystem, piped to `cpio(1)`, which will create a `newc` archive, piped to `gzip(1)`, which will compress the final archive:
 
@@ -116,8 +115,8 @@ To add a menu entry on `GRUB`, create a `/boot/grub/grub.cfg` inside the ISO wor
 ```cfg
 set timeout=5
 
-menuentry 'HxS 26a3 Recovery' --id=hxs-recovery {
-  echo 'Loading HxS 26a3 Recovery...'
+menuentry 'HxS Recovery' --id=hxs-recovery {
+  echo 'Loading HxS Recovery...'
   linux /boot/vmlinuz-linux
   initrd /boot/initramfs.cpio.gz
 }
@@ -126,7 +125,7 @@ menuentry 'HxS 26a3 Recovery' --id=hxs-recovery {
 Finally, use `grub-mkrescue(1)` to build an ISO image:
 
 ```sh
-grub-mkrescue -o hxs.recovery-26a3-x86_64.iso ./iso.recovery
+grub-mkrescue -o hxs.recovery-x86_64.iso ./iso.recovery
 ```
 
 > [!NOTE]

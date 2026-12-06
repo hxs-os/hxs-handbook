@@ -111,7 +111,7 @@ runlevel: 3
  * Starting udev ...                        [ ok ]
  * Starting udev-trigger ...                [ ok ]
 
-HxS 26a3 (x86_64)
+HxS 26a3 'Roses' (kernel 7.3.4-hxs on x86_64)
 hxs login: root
 Password:
  _   _       ____    ____   __         _____

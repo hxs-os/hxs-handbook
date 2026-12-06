@@ -199,7 +199,7 @@ hxsbootstrap \
     -d /mnt \
     -s standard \
     -S efi \
-    -v 26a3
+    -v living
 ```
 
 **Flags**
@@ -208,7 +208,10 @@ hxsbootstrap \
 - `-d /mnt`: Bootstrap HxS on `/mnt`
 - `-s standard`: Use the `standard` set
 - `-S efi`: Install the `efi` subset
-- `-v 26a3`: Bootstrap HxS 26a3
+- `-v living`: Use the `living` channel
+
+> [!IMPORTANT]
+> View [HxS Version](./version.md) to pick the version best suited to your system.
 
 ## 4. Configuring the Base System
 
@@ -279,7 +282,7 @@ chsh -s /bin/dash root
 >
 > The complete version of `xpt` depends on: `libarchive`, `openssl`, `zstd`, `zlib`, `xz`, `bzip2`, `sqlite3`, and `musl`.
 >
-> To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](./installation.md#6-reboot). Then, use the following commands to refresh the Package Database, uninstall `xpt.static`, and install `xpt`:
+> To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](./installation.md#6-reboot). Then, use the following commands to refresh the package database, uninstall `xpt.static`, and install `xpt`:
 >
 > ```sh
 > xpt -d /mnt -s
@@ -291,11 +294,14 @@ chsh -s /bin/dash root
 
 The newly installed system does not provide any repositories, nor does it have a configured `xpt(8)`.
 
-Write the `26a3` main repository in `/etc/xpt.d/index`:
+Write the `living` main repository in `/etc/xpt.d/index`:
 
 ```sh
-echo "https://main.hxs.juanvel400.com/archive/26a3/x86_64" >/etc/xpt.d/index
+echo "https://main.hxs.juanvel400.com/archive/living/x86_64" >/etc/xpt.d/index
 ```
+
+> [!IMPORTANT]
+> Ensure the release repository being written matches the release used during [3.3 Using `hxsbootstrap(1)`](./installation.md#33-using-hxsbootstrap1-to-bootstrap-a-base-system)
 
 > [!TIP]
 > Other main repositories are available, as shown in [Post-Install Recommendations # 2. The HxS Binary Repositories ](./post-install.md#2-the-hxs-binary-repositories).
@@ -574,11 +580,10 @@ reboot
 The first boot is expected to show something similar to the following:
 
 ```stdout
-HxS 26a3 (x86_64)
 hxs login:
 ```
 
-Type the username, and then the password, of the user created in [4.4 Users](installation.md#44-users). Alternatively, log in as `root`.
+Type the username, and then the password of the user created in [4.4 Users](./installation.md#44-users). Alternatively, log in as `root`.
 
 ## 7. After Install
 

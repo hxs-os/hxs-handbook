@@ -25,3 +25,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add a basic comparison chapter
 - add a basic preface
 - add a basic packager's manual
+- add a basic managing repositories chapter
+- add a basic writing formulae chapter

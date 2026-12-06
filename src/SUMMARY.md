@@ -25,6 +25,7 @@
 
 - [Introduction to the Packager's Manual](./packager/introduction.md)
 - [Building Packages](./packager/building.md)
+- [Managing Repositories](./packager/repos.md)
 
 ---
 

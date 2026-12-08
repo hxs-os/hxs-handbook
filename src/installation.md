@@ -44,6 +44,15 @@ Synchronize the `xpt(8)` package database:
 xpt -s
 ```
 
+The live system comes with a featureful set of packages expected to cover most systems, if a package is missing, use `xpt(8)` to install it:
+
+```sh
+xpt -in PACKAGE
+```
+
+> [!NOTE]
+> `xpt(8)` only accepts one package for each call, which means that to install multiple packages, one must run `xpt -in` individually for each package.
+
 ## 2. Partitioning
 
 **Programs & Packages**:

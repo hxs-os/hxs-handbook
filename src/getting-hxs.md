@@ -1,6 +1,63 @@
 # Getting HxS
 
-## 1. OCI Container Images
+## 1. Live ISO images
+
+Live ISO images are available in the GitHub Releases page for the [hxs-os/hxs-jobs](https://github.com/hxs-os/hxs-jobs/releases) repository.
+
+Alternatively, tarballs containing a complete base system are available through the same method.
+
+### 1.1 Flashing ISO images to USB flash drives
+
+**Programs & Packages**:
+
+- `lsblk(1)` from `util-linux`
+
+You might want to identify the drive to use with `lsblk(1)`:
+
+```sh
+lsblk
+```
+
+#### 1.1.1 Using common user utilities
+
+The following utilities can be used to write ISO images to block devices. In HxS, they are provided through `system:coreutils`, which, depending on the set, can be `pxbase`, GNU `coreutils`, or `sbase`.
+
+> [!WARNING]
+> The examples use `/dev/sdb` as the example block device for the drive, be sure to replace it with the matching block device.
+
+Ensure synchronizing pending writes using `sync(8)`:
+
+```sh
+sync
+```
+
+##### 1.1.1.1 Using `dd(1)`
+
+The `dd(1)` utility can be used to write the contents of an ISO image to a device.
+
+e.g. To flash `hxs.live-VERSION-x86_64.iso` to `/dev/sdb`
+
+```sh
+dd if=hxs.live-VERSION-x86_64.iso of=/dev/sdb bs=4M
+```
+
+**Flags**:
+
+- `if=IN`: Read the contents of `IN`
+- `of=OUT`: Write the contents to `OUT`
+- `bs=BYTES`: Read the contents in chunks of `BYTES`
+
+##### 1.1.1.2 Using `cat(1)`
+
+The `cat(1)` utility reads the contents of a file, by redirecting its output to the USB block device.
+
+e.g. To flash `hxs.live-VERSION-x86_64.iso` to `/dev/sdb`
+
+```sh
+cat hxs.live-VERSION-x86_64.iso >/dev/sdb
+```
+
+## 2. OCI Container Images
 
 The following HxS containers are available through the `ghcr.io` registry
 
@@ -23,7 +80,7 @@ podman run --rm -it ghcr.io/hxs-os/hxs.standard
 > - `:latest`: The latest available release
 > - `:VERSION`: A pinned release
 
-## 2. Using `hxsbootstrap(1)`
+## 3. Using `hxsbootstrap(1)`
 
 **Programs & Packages**:
 

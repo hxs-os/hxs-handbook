@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- add a Live ISO section to `getting-hxs.md`
+
 ### Changed
 
 - bump to HxS `26a4`

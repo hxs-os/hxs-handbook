@@ -1,11 +1,15 @@
 # HxS Version
 
-This Handbook describes HxS version `26a3`, codenamed `Roses`.
+This Handbook describes HxS version `26a4`, codenamed `Roses`.
 
 > [!NOTE]
-> `26a3` is still a living release, as described in [Introduction # 4. Release Model](./introduction.md#4-release-model).
+> `26a4` is still a living release, as described in [Introduction # 4. Release Model](./introduction.md#4-release-model).
 
-## What's new since `26a2`
+## `26a4`: What's new since `26a3`
+
+- Dropped sets `suckless` and `suckless-minimal`
+
+## `26a3`: What's new since `26a2`
 
 - Linux: `7.2.9` -> `7.3.4`
 - Added a Kernel Package
@@ -19,7 +23,7 @@ This Handbook describes HxS version `26a3`, codenamed `Roses`.
 
 ## hxs-base
 
-This release uses `hxs-base` 0.3.0.
+This release uses `hxs-base` 0.4.0.
 
 `hxs-base` contains core system files, including `os-release`, `lsb-release`, a set of default licenses, and other files deemed important for the system.
 
@@ -27,11 +31,11 @@ This release uses `hxs-base` 0.3.0.
 
 Each HxS release contains an identifier, unlike [Semantic Versioning](https://semver.org), this identifier encodes the year, life cycle, and iteration.
 
-Each component of, e.g. `26a3`, means:
+Each component of, e.g. `26a4`, means:
 
 - `26`: The last two digits of the release year, that is, 2026
 - `a`: Short for Alpha
-- `3`: Third iteration of the Alpha cycle of the year
+- `4`: Fourth iteration of the Alpha cycle of the year
 
 Where the life cycle can be:
 

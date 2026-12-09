@@ -87,7 +87,7 @@ The HxS Handbook is licensed under [Creative Commons Attribution 4.0 Internation
 > Code snippets authored for this handbook are also available under [0BSD](https://spdx.org/licenses/0BSD.html).
 
 ```
-welcome to HxS 26a3 'Roses'
+welcome to HxS 26a4 'Roses'
 mounting /dev
 mounting /proc
 mounting /sys
@@ -111,7 +111,7 @@ runlevel: 3
  * Starting udev ...                        [ ok ]
  * Starting udev-trigger ...                [ ok ]
 
-HxS 26a3 'Roses' (kernel 7.3.4-hxs on x86_64)
+HxS 26a4 'Roses' (kernel 7.3.4-hxs on x86_64)
 hxs login: root
 Password:
  _   _       ____    ____   __         _____

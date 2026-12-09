@@ -170,6 +170,9 @@ This set is preferred for setups that require stability, compatibility, or prefe
 
 #### 3.1.3 The Suckless Set (`suckless`)
 
+> [!NOTE]
+> This set, as well as the `suckless-minimal` set, have been deprecated in HxS release `26a4`, only `26a3` and `26a2` support this set.
+
 This set uses packages from the [`suckless`](https://suckless.org/) Project, which strives for quality and minimalism. The packages include: `sbase`, a collection of portable unix tools, `sinit`, a suckless init, and `ubase`, a collection of unportable tools (alternative to `util-linux`).
 
 > HxS does not provide `/etc/rc.init`, `/etc/rc.poweroff`, or `/etc/rc.reboot`. The user is expected to provide those.

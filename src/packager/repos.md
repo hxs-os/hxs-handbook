@@ -87,7 +87,7 @@ The following manifest serves as a useful reference:
 ```json
 {
   "version": 1,
-  "suite": "26a3",
+  "suite": "26a4",
   "arch": "x86_64",
   "base_url": "https://main.hxs.juanvel400.com",
   "packages": {
@@ -102,4 +102,4 @@ The following manifest serves as a useful reference:
 ```
 
 > [!NOTE]
-> This example is derived from a trimmed version of [https://main.hxs.juanvel400.com/archive/26a3/x86_64/manifest.json](https://main.hxs.juanvel400.com/archive/26a3/x86_64/manifest.json) at the time of writing.
+> This example is derived from a trimmed version of [https://main.hxs.juanvel400.com/archive/26a4/x86_64/manifest.json](https://main.hxs.juanvel400.com/archive/26a4/x86_64/manifest.json) at the time of writing.

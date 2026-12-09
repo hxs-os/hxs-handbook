@@ -8,12 +8,26 @@
 
 ## 1. Graphic Renderers
 
+### 1.2 Mesa
+
+**Programs & Packages**:
+
+- `mesa`
+
+The `mesa` package provides a much more advanced graphics library.
+
+```sh
+xpt -in mesa
+```
+
+> [!NOTE]
+> Mesa is a sprawling, massive package. For systems prioritizing size, `pixman` might seem like a better alternative.
+
+### 1.1 Pixman
+
 **Programs & Packages**:
 
 - `pixman`
-
-> [!NOTE]
-> HxS deliberately excludes Mesa from its base repositories. While Mesa provides extensive graphics compatibility and hardware acceleration, its massive size and dependency footprint conflicts with HxS's focus on low-end hardware.
 
 The `pixman` package provides a CPU-based pixel manipulation and compositing library. It can be used as a software rendering backend by compatible Wayland compositors, install with `xpt(8)`:
 

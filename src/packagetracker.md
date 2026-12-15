@@ -66,7 +66,7 @@ find /usr/tracker -type f -name "*.ebs" | grep -F -e "name"
 ```
 
 > [!TIP]
-> The following shell script creates a wrapper around the command above, under a command named `qtracker`:
+> The following shell script creates a wrapper around the command above, under a program named `qtracker`:
 >
 > ```sh
 > cat << 'EOF' > /usr/local/bin/qtracker
@@ -98,7 +98,7 @@ find /usr/tracker -type f -name "*.ebs" | grep -F -e "name"
 - `ebs(1)` from `xpt`
 
 > [!TIP]
-> Prefer not to build packages as the `root` user
+> Prefer not to build packages as the `root` user.
 
 Use the `ebs(1)` build system to build a formula:
 
@@ -120,7 +120,9 @@ xpt -if hello-0.1.3.xpt
 
 - `ebs(5)` from `xpt`
 
-View the `ebs(5)` manual page and use `/usr/share/xpt/examples/ebs.formula` as a reference when writing `ebs(5)` formulae.
+[Packager's Manual / 14. Writing Formulae](./packager/writing-formulae.md) provides a detailed reference on writing `ebs(1)` formulae tailored for HxS.
+
+Alternatively, the `ebs(5)` manual page and `/usr/share/xpt/examples/ebs.formula` serve as a quick reference for a formula's structure and functionality.
 
 ## 4. Persistent Builds
 
@@ -140,5 +142,5 @@ export EBS_RESUME=/usr/src/package-version
 # skip cleanup of the build directory
 export EBS_SKIP_CLEANUP=true
 
-ebs build /usr/tracker/<name>/<name>-<version>.ebs
+ebs build /usr/tracker/NAME/NAME-VERSION.ebs
 ```

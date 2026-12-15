@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - bump to HxS `26a4`
+- move user creation to `post-install.md`
+
+### Removed
+
+- drop the `suckless` sets
 
 ## [26a3] - 2026-12-08
 

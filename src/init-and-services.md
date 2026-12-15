@@ -14,7 +14,7 @@ The `adam` package provides a `sysvinit`-style init system designed solely to in
 
 `adam` uses a `sysvinit`-style `/etc/inittab` file.
 
-The [Installation Guide # 4.5 The `/etc/inittab` File](./installation.md#45-the-etcinittab-file) copies the example inittab file provided by `adam` to `/etc/inittab`. The following `/etc/inittab` presents a more correct base for most HxS systems:
+The [Installation Guide # 4.4 The `/etc/inittab` File](./installation.md#44-the-etcinittab-file) copies the example inittab file provided by `adam` to `/etc/inittab`. The following `/etc/inittab` presents a more correct base for most HxS systems:
 
 ```inittab
 # id:runlevels:action:command

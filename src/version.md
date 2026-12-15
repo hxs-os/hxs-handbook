@@ -8,18 +8,23 @@ This Handbook describes HxS version `26a4`, codenamed `Roses`.
 ## `26a4`: What's new since `26a3`
 
 - Dropped sets `suckless` and `suckless-minimal`
+- `adam`: `0.3.0` -> `0.4.0`
+- Linux: `7.3.4` -> `7.3.8`
+- OpenSSL: `4.0.3` -> `4.1.1`
+- automake: `1.19` -> `1.20`
 
 ## `26a3`: What's new since `26a2`
 
 - Linux: `7.2.9` -> `7.3.4`
 - Added a Kernel Package
-- `xpt`: `0.13.2` -> `0.14.0`
+- `xpt`: `0.13.2` -> `0.14.1`
 - `hxsbootstrap`: `0.1.0` -> `0.2.0`
 - Wayland Packages (`wayland`, `wlroots`, `sway`, `dwl`, etc.)
 - Tons of new packages added
 - `openrc` service management
 - Sets: `gnu`
 - Subsets: `efi`
+- `musl`: Patch for `CVE-2026-107891`
 
 ## hxs-base
 

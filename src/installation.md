@@ -168,24 +168,25 @@ This set is built on battle-tested GNU packages, including `coreutils`, the GNU 
 
 This set is preferred for setups that require stability, compatibility, or prefer a complete, assembled system.
 
-#### 3.1.3 The Suckless Set (`suckless`)
+#### 3.1.3 The Minimal Set (`minimal`)
+
+The Minimal Set is a trimmed-down version of [Standard](./installation.md#311-the-standard-set-standard), using statically-linked builds of `adam`, `pxbase`, and `xpt`, thus minimizing the size of the base system.
+
+This set is designed for minimal containers, embedded systems, or environments where size is a major priority.
+
+#### 3.1.4 The Suckless-Minimal and Suckless Sets (`suckless-minimal`)
 
 > [!NOTE]
-> This set, as well as the `suckless-minimal` set, have been deprecated in HxS release `26a4`, only `26a3` and `26a2` support this set.
+> The `suckless` and `suckless-minimal` sets have been deprecated in HxS release `26a4`, only `26a3` and `26a2` support this set.
 
-This set uses packages from the [`suckless`](https://suckless.org/) Project, which strives for quality and minimalism. The packages include: `sbase`, a collection of portable unix tools, `sinit`, a suckless init, and `ubase`, a collection of unportable tools (alternative to `util-linux`).
+> [!IMPORTANT]
+> The `suckless` and `suckless-minimal` sets do not use `/etc/inittab`. Instead, they use the `/etc/rc.init`, `/etc/rc.poweroff`, and `/etc/rc.reboot` scripts.
+>
+> Use the [Morpheus Init Scripts](https://git.2f30.org/fs/files.html) as a reference for writing your own.
+>
+> The `suckless` set ships `mksh`, whereas `suckless-minimal` uses `dash.static`
 
-> HxS does not provide `/etc/rc.init`, `/etc/rc.poweroff`, or `/etc/rc.reboot`. The user is expected to provide those.
-
-#### 3.1.4 The Minimal Set (`minimal`)
-
-The Minimal Set is a trimmed-down version of [Standard](./installation.md#311-the-standard-set-standard), using statically-linked builds of `pxbase`, `adam`, and `xpt`, and featuring a reduced base package set.
-
-This set is designed for minimal containers, embedded systems, or rescue environments where size is a major priority.
-
-#### 3.1.5 The Suckless-Minimal Set (`suckless-minimal`)
-
-This set is a trimmed-down version of the [Suckless](./installation.md#313-the-suckless-set-suckless) Set. Similarly to the [Minimal](./installation.md#314-the-minimal-set-minimal) Set, the Suckless-Minimal set uses statically-linked builds of `sbase`, `ubase`, `sinit`, and `xpt`.
+These sets use packages created by the [`suckless.org`](https://suckless.org) project, that is `ubase`, `sinit`, and `sbase`.
 
 ### 3.2 Subsets
 
@@ -196,6 +197,12 @@ Unlike sets, subsets are designed to expand a base installation by providing pac
 The `efi` subset includes packages to boot or administer UEFI-based systems.
 
 Packages included by this subset are: `popt`, `efivar`, `efibootmgr`, and `grub-efi`.
+
+#### 3.2.2 `installer`
+
+The `installer` subset is composed of packages used by the Live ISO installer.
+
+This includes `hxsbootstrap`, `linux-firmware`, etc.
 
 ### 3.3 Using `hxsbootstrap(1)` to Bootstrap a Base System
 
@@ -261,15 +268,13 @@ ecw /mnt
 > [!NOTE]
 > The following is a table of shells used by each set, configure the following commands according to the shell in use.
 >
-> | set                | shell     | package       |
-> | ------------------ | --------- | ------------- |
-> | `standard`         | `dash(1)` | `dash`        |
-> | `minimal`          | `dash(1)` | `dash.static` |
-> | `suckless-minimal` | `dash(1)` | `dash.static` |
-> | `suckless`         | `mksh(1)` | `mksh`        |
-> | `gnu`              | `bash(1)` | `bash`        |
+> | set        | shell     | package       |
+> | ---------- | --------- | ------------- |
+> | `standard` | `dash(1)` | `dash`        |
+> | `minimal`  | `dash(1)` | `dash.static` |
+> | `gnu`      | `bash(1)` | `bash`        |
 >
-> The `shush`, `shush.static`, and `zsh` packages provide alternative shells.
+> The `shush`, `shush.static`, `mksh`, and `zsh` packages provide alternative shells.
 
 For compatibility with most scripts, symlink the installed shell to `/bin/sh` using `ln(1)`:
 
@@ -289,20 +294,22 @@ chsh -s /bin/dash root
 
 - `xpt(8)` from `xpt`
 
-> [!IMPORTANT]
-> Minimal sets ship with a static version of the `xpt` package, this is a trimmed-down version of `xpt` that lacks the networking subsystem entirely. Minimal sets can skip this section.
+> [!NOTE]
 >
-> The complete version of `xpt` depends on: `libarchive`, `openssl`, `zstd`, `zlib`, `xz`, `bzip2`, `sqlite3`, and `musl`.
+> The `minimal` set does not provide a network-enabled `xpt`, instead, it uses a trimmed-down build which removes the networking subsystem entirely.
 >
-> To install `xpt` in almost any HxS system, write the main repository to `/etc/xpt.d/index`, then exit the chroot, as outlined in [6. Reboot](./installation.md#6-reboot). Then, use the following commands to refresh the package database, uninstall `xpt.static`, and install `xpt`:
+> To obtain a network-enabled `xpt`, exit the `chroot` environment as outlined in [6. Reboot](./installation.md#6-reboot), then use the following command to uninstall `xpt.static` and install the standard `xpt`:
 >
 > ```sh
-> xpt -d /mnt -s
 > xpt -d /mnt -rp xpt.static
 > xpt -d /mnt -in xpt
 > ```
 >
-> Then, return to the chroot using `ecw(8)` as outlined in [4.1 Entering the Base System](./installation.md#41-entering-the-base-system)
+> Use `ecw(8)` to return to the `chroot` environment as described in [4.1 Entering the Base System](./installation.md#41-entering-the-base-system):
+>
+> ```sh
+> ecw /mnt
+> ```
 
 The newly installed system does not provide any repositories, nor does it have a configured `xpt(8)`.
 
@@ -316,7 +323,7 @@ echo "https://main.hxs.juanvel400.com/archive/living/x86_64" >/etc/xpt.d/index
 > Ensure the release repository being written matches the release used during [3.3 Using `hxsbootstrap(1)`](./installation.md#33-using-hxsbootstrap1-to-bootstrap-a-base-system)
 
 > [!TIP]
-> Other main repositories are available, as shown in [Post-Install Recommendations # 2. The HxS Binary Repositories ](./post-install.md#2-the-hxs-binary-repositories).
+> Other main repositories are available, as shown in [Post-Install Recommendations # 3. The HxS Binary Repositories ](./post-install.md#3-the-hxs-binary-repositories).
 
 Synchronize the `xpt(8)` Package Database:
 
@@ -324,31 +331,7 @@ Synchronize the `xpt(8)` Package Database:
 xpt -s
 ```
 
-### 4.4 Users
-
-**Programs & Packages**:
-
-- `passwd(8)` and `useradd(8)` from `shadow`
-
-First, set the `root` user password using `passwd(8)`:
-
-```sh
-passwd root
-```
-
-Using the `root` user by default is insecure. Create a regular user for most use cases using `useradd(8)`:
-
-```sh
-useradd -m johndoe
-```
-
-Assign it a password using `passwd(8)`:
-
-```sh
-passwd johndoe
-```
-
-### 4.5 The `/etc/inittab` File
+### 4.4 The `/etc/inittab` File
 
 **Programs & Packages**:
 
@@ -356,11 +339,7 @@ passwd johndoe
 - `cp(1)` from the `system:coreutils` provider (`coreutils`, `sbase`, `pxbase`)
 - `vim(1)` from `vim`
 - `nano(1)` from `nano`
-
-> [!IMPORTANT]
-> The `suckless` and `suckless-minimal` sets do not use `/etc/inittab`. Instead, they use the `/etc/rc.init`, `/etc/rc.poweroff`, and `/etc/rc.reboot` scripts.
->
-> Use the [Morpheus Init Scripts](https://git.2f30.org/fs/files.html) as a reference for writing your own.
+- `xpt(8)` from `xpt`
 
 The `adam(8)` init system uses a file called `inittab` to initialize processes that the system requires to function normally.
 
@@ -381,16 +360,15 @@ vim /etc/inittab
 ```
 
 > [!NOTE]
-> The `gnu` set provides `nano(1)` instead of `vim(1)`, whereas the `suckless`, `minimal`, and `suckless-minimal` sets do not provide an editor at all.
-
-> [!TIP]
-> On HxS systems where `xpt(8)` supports networking, install `vim(1)` using:
+> The `gnu` set provides the `nano(1)` editor by default, on other sets, `vim` is recommended.
+>
+> Install `vim(1)` with `xpt(8)`:
 >
 > ```sh
 > xpt -in vim
 > ```
 
-### 4.6 OpenRC
+### 4.5 OpenRC
 
 **Programs & Packages**:
 
@@ -407,7 +385,7 @@ Install with `xpt(8)`:
 xpt -in openrc
 ```
 
-#### 4.6.1 Integrating with `adam`
+#### 4.5.1 Integrating with `adam`
 
 Add the following entries to `/etc/inittab`:
 
@@ -420,7 +398,7 @@ rb::reboot:/usr/sbin/openrc reboot
 st::shutdown:/usr/sbin/openrc shutdown
 ```
 
-#### 4.6.2 Device Manager
+#### 4.5.2 Device Manager
 
 **Programs & Packages**:
 
@@ -441,7 +419,7 @@ rc-update add udev sysinit
 rc-update add udev-trigger sysinit
 ```
 
-### 4.7 System Networking
+### 4.6 System Networking
 
 **Programs & Packages**:
 
@@ -464,7 +442,7 @@ echo "hxs" >/etc/hostname
 > rc-update add dhcpcd default
 > ```
 
-### 4.8 The Filesystem Table
+### 4.7 The Filesystem Table
 
 **Programs & Packages**:
 
@@ -489,7 +467,7 @@ UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none swap sw 0 0
 # /usr/swap0 none swap sw 0 0
 ```
 
-### 4.9 Timezone And The Hardware Clock
+### 4.8 Timezone And The Hardware Clock
 
 **Programs & Packages**:
 
@@ -518,6 +496,16 @@ Use `hwclock(8)` to generate `/etc/adjtime`:
 hwclock -w
 ```
 
+### 4.9 `root` Password
+
+- `passwd(1)` from `shadow`
+
+Use `passwd(1)` to change the root user's password:
+
+```sh
+passwd root
+```
+
 ## 5. Making the System Bootable
 
 ### 5.1 Installing a Kernel
@@ -527,7 +515,7 @@ hwclock -w
 - `linux`
 - `xpt(8)` from `xpt`
 
-The `linux` package contains a `7.3.4-hxs` kernel, install it using `xpt(8)`:
+The `linux` package contains the kernel, install it using `xpt(8)`:
 
 ```sh
 xpt -in linux
@@ -539,7 +527,7 @@ xpt -in linux
 
 - `grub-mkconfig(8)`, `grub-install(8)` from `grub-efi`
 
-So far, the system is not bootable. The `grub-efi` package provides the `GNU Grand Unified Bootloader`. Install it to the `EFI System Partition` using `grub-install(8)`:
+So far, the system is not bootable. The `grub-efi` package provides the GNU Grand Unified Bootloader. Install it to the `EFI System Partition` using `grub-install(8)`:
 
 ```sh
 grub-install \
@@ -560,7 +548,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 
 - `ecw(8)` from `xpt`
 - `reboot(8)` from `adam`
-- `swapoff(8)`, and `umount(8)` from `util-linux`
+- `swapoff(8)` and `umount(8)` from `util-linux`
 
 Exit `ecw(8)` by closing the interactive shell:
 
@@ -571,7 +559,7 @@ exit
 
 > Alternatively, use the `Ctrl-D` shortcut to send an `EOF` signal to the shell, thus closing it.
 
-If swap was configured and enabled in [2.1 The Swap Partition](installation.md#21-the-swap-partition), disable it using `swapoff(8)`:
+If swap was configured and enabled in [2.1 The Swap Partition](./installation.md#21-the-swap-partition), disable it using `swapoff(8)`:
 
 ```sh
 swapoff /dev/sda3 # or /mnt/usr/swap0
@@ -594,8 +582,6 @@ The first boot is expected to show something similar to the following:
 ```stdout
 hxs login:
 ```
-
-Type the username, and then the password of the user created in [4.4 Users](./installation.md#44-users). Alternatively, log in as `root`.
 
 ## 7. After Install
 

@@ -111,14 +111,16 @@ runlevel: 3
  * Starting udev ...                        [ ok ]
  * Starting udev-trigger ...                [ ok ]
 
-HxS 26a4 'Roses' (kernel 7.3.4-hxs on x86_64)
+HxS 26a4 'Roses' (kernel 7.3.8-hxs on x86_64)
 hxs login: root
 Password:
- _   _       ____    ____   __         _____
-| | | |_  __/ ___|  |___ \ / /_   __ _|___ /
-| |_| \ \/ /\___ \    __) | '_ \ / _` | |_ \
-|  _  |>  <  ___) |  / __/| (_) | (_| |___) |
-|_| |_/_/\_\|____/  |_____|\___/ \__,_|____/
-No mail.
+This is HxS 26a4 'Roses'.
+
+The HxS Handbook contains detailed instructions on the system's
+administration, usage and installation:
+
+    https://handbook.hxs.juanvel400.com
+
+This message can be changed by editing /etc/motd.
 root@hxs:~#
 ```

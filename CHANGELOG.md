@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - bump to HxS `26a4`
 - move user creation to `post-install.md`
+- specify more manual page section
 
 ### Removed
 

@@ -46,15 +46,23 @@ Finally, [HxS Compared to Other Operating Systems](./comparison.md) draws a comp
 
 Manual pages are split by sections; common sections are:
 
-1. General Commands (tools and utilities)
-2. System Calls and Error Numbers
-3. Library Functions
-4. Device Drivers
-5. File Formats
-6. Games
-7. Miscellaneous Information
-8. System Maintenance and Operation Commands
-9. Kernel Internals
+0. Introductory Material (e.g. `intro(0)`)
+1. General Commands (tools and utilities) (e.g. `sed(1)`)
+2. System Calls and Error Numbers (e.g. `write(2)`)
+3. Library Functions (e.g. `printf(3)`)
+4. Device Drivers (e.g. `tty(4)`)
+5. File Formats (e.g. `passwd(5)`)
+6. Games (e.g. `rogue(6)`)
+7. Miscellaneous Information (e.g. `boot(7)`)
+8. System Maintenance and Operation Commands (e.g. `mount(8)`)
+9. Kernel Internals (e.g. `strscpy(9)`)
+
+Additional sections used by particular systems and collections include `1p`, `n`, `3head`, etc.
+
+> [!NOTE]
+> Manual sections `0` and `9` are unconventional
+>
+> Only the sections `1` through `8` are officially recognized by most systems
 
 ### 3.2 `Programs & Packages` Lists
 

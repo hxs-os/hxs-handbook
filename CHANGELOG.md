@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add a Live ISO section to `getting-hxs.md`
 - replace the `motd` in the boot sample
 - correct statements in `getting-hxs.md`
+- reference `base-devel-extra` in `packagetracker.md`
 
 ### Changed
 

@@ -25,10 +25,19 @@ Install `base-devel` with `xpt(8)`:
 xpt -in base-devel
 ```
 
+> [!TIP]
+> The `base-devel-extra` package expands on `base-devel` by adding `cmake`, `perl`, and `llvm`
+>
+> Install `base-devel-extra` with `xpt(8)`:
+>
+> ```sh
+> xpt -in base-devel-extra
+> ```
+
 Other packages used while building are:
 
 - `meson` and `ninja` (`samurai`)
-- `python`, `lua`, `perl`
+- `python`, `lua`, `perl`, `ruby`
 - `autoconf`, `automake`, `libtool`
 - `git`, `cmake`
 - `gperf`, `gawk` / `awk`, `file`, etc.

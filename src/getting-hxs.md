@@ -89,14 +89,23 @@ podman run --rm -it ghcr.io/hxs-os/hxs.standard
 
 - `hxsbootstrap(1)` from `hxsbootstrap`
 
-The `hxsbootstrap(1)` utility allows bootstrapping a base HxS system by retrieving set lists and installing packages into a directory.
+The `hxsbootstrap(1)` bootstraps an HxS base system via `xpt(8)`.
 
 e.g. To bootstrap a HxS `gnu` living System:
 
 ```sh
 hxsbootstrap \
     -x \
-    -d "$(mktemp -d)" \
+    -d rootfs/ \
     -s gnu \
+    -S vim -S base-devel \
     -v living
 ```
+
+**Flags**:
+
+- `-x`: Use the system's `xpt(8)`, without it, `hxsbootstrap(1)` downloads and uses `xpt.bootstrapper`
+- `-d rootfs/`: Bootstrap the system in the `rootfs/` directory
+- `-s gnu`: Use the GNU base system, as described in [Installation Guide # 3.1.2 `base-gnu`](./installation.md#312-base-gnu)
+- `-S vim -S base-devel`: Additionally install the `vim` and `base-devel` packages
+- `-v living`: Use the `living` channel

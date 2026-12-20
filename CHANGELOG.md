@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - replace the `motd` in the boot sample
 - correct statements in `getting-hxs.md`
 - reference `base-devel-extra` in `packagetracker.md`
+- drop the legacy base system
 
 ### Changed
 

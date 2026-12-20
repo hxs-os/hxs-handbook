@@ -9,7 +9,7 @@ The descriptions and summaries are designed to be objective and merely based on 
 ### 1.1 Arch Linux
 
 - [Arch Linux](https://archlinux.org), as defined by its homepage and recurring slogan, is a GNU/Linux distribution that tries to Keep It Simple by providing the user with a minimal base system for them to build upon
-- Similarly, HxS provides a minimal base system that can be adjusted to the user's needs with the flexible Set System
+- Similarly, HxS provides a minimal, composable base system that the user can choose and expand on
 - Arch Linux uses a rolling-release system, whereas HxS uses a channel-based release model designed to suit each user's needs
 - Arch Linux uses the `pacman` package manager, a mature, battle-tested package-management utility, whereas HxS uses `xpt`, an experimental package-management suite
 - Arch Linux uses `systemd` as the init system, whereas HxS uses the much smaller `adam`

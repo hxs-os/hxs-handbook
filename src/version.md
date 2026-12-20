@@ -12,6 +12,7 @@ This Handbook describes HxS version `26a4`, codenamed `Roses`.
 - Linux: `7.3.4` -> `7.3.8`
 - OpenSSL: `4.0.3` -> `4.1.1`
 - automake: `1.19` -> `1.20`
+- Replace the set system with `base`, `base-gnu`, and `base-minimal` meta-packages
 
 ## `26a3`: What's new since `26a2`
 
@@ -28,7 +29,7 @@ This Handbook describes HxS version `26a4`, codenamed `Roses`.
 
 ## hxs-base
 
-This release uses `hxs-base` 0.4.0.
+This release uses `hxs-base` 0.4.1.
 
 `hxs-base` contains core system files, including `os-release`, `lsb-release`, a set of default licenses, and other files deemed important for the system.
 

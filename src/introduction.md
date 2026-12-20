@@ -2,9 +2,7 @@
 
 This is the HxS Handbook, documenting the HxS Operating System's functionality, configuration, and usage.
 
-HxS is a `musl`-based Linux distribution for x86_64 UEFI machines, built around its own collection of first-class packages, while additionally providing GNU and [suckless](https://suckless.org) packages for compatibility and reliability.
-
-HxS is designed as a composable system via its [Set System](./installation.md#31-choosing-a-set), which lets you compose the system from sets and subsets.
+HxS is a `musl`-based Linux distribution for x86_64 UEFI machines, built around its own collection of first-class packages, while additionally providing GNU packages for compatibility and reliability.
 
 The [HxS Compared to Other Operating Systems](./comparison.md) chapter compares HxS with other popular operating systems.
 

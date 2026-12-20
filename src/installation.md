@@ -152,57 +152,25 @@ swapon /dev/sda3 # or /mnt/usr/swap0
 
 ## 3. Bootstrapping HxS
 
-### 3.1 Choosing a set
+### 3.1 Choosing a base system
 
-HxS provides several sets, predefined collections of packages that compose a base system, each suited to different use cases.
+HxS provides several meta-packages that define the base composition of a system.
 
-#### 3.1.1 The Standard Set (`standard`)
+> Starting with HxS `26a4`, meta-packages are used instead of the legacy set lists.
 
-This set provides first-class HxS packages, including `pxbase`, a core user utilities implementation, and `adam`, a sysvinit-compatible init system.
+#### 3.1.1 `base`
 
-This set is experimental, as the projects it depends on are early and prone to breaking.
+**Package Name**: `base`
 
-#### 3.1.2 The GNU Set (`gnu`)
+`base` provides a base system composed of first-class HxS packages, such as `pxbase`. It is experimental and incomplete.
 
-This set is built on battle-tested GNU packages, including `coreutils`, the GNU file, text, and shell utilities, and `bash`, the GNU Bourne-Again Shell.
+#### 3.1.2 `base-gnu`
 
-This set is preferred for setups that require stability, compatibility, or prefer a complete, assembled system.
+`base-gnu` provides a base system built around packages provided by the GNU Project. It is recommended for systems that prioritize reliability and stability over size.
 
-#### 3.1.3 The Minimal Set (`minimal`)
+#### 3.1.3 `base-minimal`
 
-The Minimal Set is a trimmed-down version of [Standard](./installation.md#311-the-standard-set-standard), using statically-linked builds of `adam`, `pxbase`, and `xpt`, thus minimizing the size of the base system.
-
-This set is designed for minimal containers, embedded systems, or environments where size is a major priority.
-
-#### 3.1.4 The Suckless-Minimal and Suckless Sets (`suckless-minimal`)
-
-> [!NOTE]
-> The `suckless` and `suckless-minimal` sets have been deprecated in HxS release `26a4`, only `26a3` and `26a2` support this set.
-
-> [!IMPORTANT]
-> The `suckless` and `suckless-minimal` sets do not use `/etc/inittab`. Instead, they use the `/etc/rc.init`, `/etc/rc.poweroff`, and `/etc/rc.reboot` scripts.
->
-> Use the [Morpheus Init Scripts](https://git.2f30.org/fs/files.html) as a reference for writing your own.
->
-> The `suckless` set ships `mksh`, whereas `suckless-minimal` uses `dash.static`
-
-These sets use packages created by the [`suckless.org`](https://suckless.org) project, that is `ubase`, `sinit`, and `sbase`.
-
-### 3.2 Subsets
-
-Unlike sets, subsets are designed to expand a base installation by providing packages that complement a specific feature or necessity.
-
-#### 3.2.1 `efi`
-
-The `efi` subset includes packages to boot or administer UEFI-based systems.
-
-Packages included by this subset are: `popt`, `efivar`, `efibootmgr`, and `grub-efi`.
-
-#### 3.2.2 `installer`
-
-The `installer` subset is composed of packages used by the Live ISO installer.
-
-This includes `hxsbootstrap`, `linux-firmware`, etc.
+`base-minimal` provides statically-linked versions of `base` packages. This is convenient for systems that prioritize a minimal size, such as embedded systems, minimal containers or quick, disposable environments.
 
 ### 3.3 Using `hxsbootstrap(1)` to Bootstrap a Base System
 
@@ -217,20 +185,28 @@ hxsbootstrap \
     -x \
     -d /mnt \
     -s standard \
-    -S efi \
+    -S grub-efi -S vim \
     -v living
 ```
 
 **Flags**
 
-- `-x`: Use the system `xpt(8)` instead of bootstrapping `xpt.static`
+- `-x`: Use the system's `xpt(8)` instead of bootstrapping `xpt.static`
 - `-d /mnt`: Bootstrap HxS on `/mnt`
-- `-s standard`: Use the `standard` set
-- `-S efi`: Install the `efi` subset
+- `-s standard`: Use the `standard` (`base`) base system
 - `-v living`: Use the `living` channel
+- `-S grub-efi -S vim`: extra packages to install
+
+The following table specifies the base systems used by `hxsbootstrap(1)`:
+
+| package name   | `hxsbootstrap(1)` |
+| -------------- | ----------------- |
+| `base`         | `standard`        |
+| `base-gnu`     | `gnu`             |
+| `base-minimal` | `minimal`         |
 
 > [!IMPORTANT]
-> View [HxS Version](./version.md) to pick the version best suited to your system.
+> View [HxS Version](./version.md) and [Post-Install Recommendations # 3. The HxS Binary Repositories](./post-install.md#3-the-hxs-binary-repositories) to pick the version best suited to your system.
 
 ## 4. Configuring the Base System
 
@@ -305,22 +281,13 @@ chsh -s /bin/dash root
 > xpt -d /mnt -in xpt
 > ```
 >
+> Alternatively, the `xpt.bootstrapper` package provides a statically-linked `xpt`, with networking support enabled.
+>
 > Use `ecw(8)` to return to the `chroot` environment as described in [4.1 Entering the Base System](./installation.md#41-entering-the-base-system):
 >
 > ```sh
 > ecw /mnt
 > ```
-
-The newly installed system does not provide any repositories, nor does it have a configured `xpt(8)`.
-
-Write the `living` main repository in `/etc/xpt.d/index`:
-
-```sh
-echo "https://main.hxs.juanvel400.com/archive/living/x86_64" >/etc/xpt.d/index
-```
-
-> [!IMPORTANT]
-> Ensure the release repository being written matches the release used during [3.3 Using `hxsbootstrap(1)`](./installation.md#33-using-hxsbootstrap1-to-bootstrap-a-base-system)
 
 > [!TIP]
 > Other main repositories are available, as shown in [Post-Install Recommendations # 3. The HxS Binary Repositories ](./post-install.md#3-the-hxs-binary-repositories).
@@ -426,16 +393,25 @@ rc-update add udev-trigger sysinit
 - `adam(8)` from `adam`
 - `dhcpcd(8)` from `dhcpcd`
 - `rc-update(8)` from `openrc`
+- `xpt(8)` from `xpt`
 
 To identify the system in the network, `adam(8)` reads the `/etc/hostname` file and sets its contents as the system's hostname.
 
 Set the system's hostname in `/etc/hostname` using:
 
 ```sh
-echo "hxs" >/etc/hostname
+echo "HOSTNAME" >/etc/hostname
 ```
 
+Install suitable network packages (e.g. `dhcpcd`), as the base system does not provide them. Additionally, complete any network configuration.
+
 > [!TIP]
+> Install `dhcpcd` with `xpt(8)`:
+>
+> ```sh
+> xpt -in dhcpcd
+> ```
+>
 > To execute the DHCP client (`dhcpcd(8)`) on boot, enable the service with `rc-update(8)`
 >
 > ```sh

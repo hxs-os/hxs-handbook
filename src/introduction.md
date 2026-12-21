@@ -1,6 +1,6 @@
 # Introduction
 
-This is the HxS Handbook, documenting the HxS Operating System's functionality, configuration, and usage.
+This is the HxS Handbook, documenting HxS Linux's functionality, configuration, and usage.
 
 HxS is a `musl`-based Linux distribution for x86_64 UEFI machines, built around its own collection of first-class packages, while additionally providing GNU packages for compatibility and reliability.
 

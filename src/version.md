@@ -8,11 +8,21 @@ This Handbook describes HxS version `26a4`, codenamed `Roses`.
 ## `26a4`: What's new since `26a3`
 
 - Dropped sets `suckless` and `suckless-minimal`
-- `adam`: `0.3.0` -> `0.4.0`
-- Linux: `7.3.4` -> `7.3.8`
-- OpenSSL: `4.0.3` -> `4.1.1`
-- automake: `1.19` -> `1.20`
 - Replace the set system with `base`, `base-gnu`, and `base-minimal` meta-packages
+- New packages include: `fastfetch`, `help2man`, `hxs-man-pages`, `man-pages-posix`, `xpt.bootstrapper`
+
+The following packages have been updated:
+
+| Package                   | Old Version  | New Version  |
+| ------------------------- | ------------ | ------------ |
+| `adam`, `adam.static`     | `0.3.0`      | `0.4.0`      |
+| `automake`                | `1.19`       | `1.20`       |
+| `bc`                      | `1.08.1`     | `1.08.2`     |
+| `ca-certificates`         | `2026.09.05` | `2026.12.03` |
+| `curl`                    | `8.22.0`     | `8.24.0`     |
+| `expat`                   | `2.10.0`     | `2.11.0`     |
+| `linux`, `linux-firmware` | `7.3.4`      | `7.3.8`      |
+| `openssl`                 | `4.0.3`      | `4.1.1`      |
 
 ## `26a3`: What's new since `26a2`
 

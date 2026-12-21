@@ -4,7 +4,7 @@
 
 - `xpt(8)` from `xpt`
 
-[Wayland](https://wayland.freedesktop.org) is a modern display server protocol, effectively replacing X11 in most modern UNIX systems.
+[Wayland](https://wayland.freedesktop.org) is a modern display server protocol, effectively replacing X11 in most modern UNIX® systems.
 
 ## 1. Graphic Renderers
 

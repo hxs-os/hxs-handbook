@@ -4,7 +4,7 @@ This chapter attempts to draw a comparison between HxS and other popular operati
 
 The descriptions and summaries are designed to be objective and merely based on facts.
 
-## 1. Linux Distributions
+## 1. Linux® Distributions
 
 ### 1.1 Arch Linux
 
@@ -16,7 +16,7 @@ The descriptions and summaries are designed to be objective and merely based on 
 
 ### 1.2 Debian GNU/Linux
 
-- [Debian GNU/Linux](https://debian.org) is a GNU/Linux built around free software, community governance, and universality. HxS, in contrast, is a Linux distribution built around minimalism, correctness, and simplicity
+- [Debian GNU/Linux](https://debian.org) is a GNU/Linux built around free software, community governance, and universality. HxS, in contrast, is a Linux® distribution built around minimalism, correctness, and simplicity
 - Debian uses `dpkg`, a well-established package manager, and `apt`, a high-level interface over `dpkg` providing complete dependency resolution and repository access, whereas HxS uses the aforementioned `xpt` package-management suite
 - Debian is available for various machine architectures, such as `i386`, `x86_64` (`amd64`), `aarch64` (`arm64`), `riscv64`, and various others, whereas HxS only supports `x86_64`
 - The Debian binary repositories contain tens of thousands of packages, whereas the HxS binary repositories contain a much more modest amount, with approximately 140 packages

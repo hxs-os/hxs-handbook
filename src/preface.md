@@ -6,9 +6,7 @@
 
 ## 1. Purpose
 
-The HxS Handbook is designed to guide a user through the installation, management, recovery, and extension of an HxS system.
-
-It acts as an extension of traditional manual pages, upstream documentation, and GNU info manuals, among others.
+The HxS Handbook is designed to guide a user through the installation, management, recovery, and extension of an HxS Linux system.
 
 ## 2. Organization
 
@@ -94,6 +92,14 @@ The HxS Handbook is licensed under [Creative Commons Attribution 4.0 Internation
 
 > Code snippets authored for this handbook are also available under [0BSD](https://spdx.org/licenses/0BSD.html).
 
+Linux® is a registered trademark of Linus Torvalds in the United States.
+
+A sublicense for "HxS Linux" has been applied for.
+
+UNIX® is a registered trademark of The Open Group.
+
+HxS™ is a trademark of juanvel400.
+
 ```
 welcome to HxS 26a4 'Roses'
 mounting /dev
@@ -103,6 +109,7 @@ mounting /run
 mounting /tmp
 mounting /dev/pts
 mounting /dev/shm
+mounting /sys/firmware/efi/efivars
 runlevel: 3
 
    OpenRC 0.64.1 is starting up HxS (x86_64)
@@ -119,16 +126,16 @@ runlevel: 3
  * Starting udev ...                        [ ok ]
  * Starting udev-trigger ...                [ ok ]
 
-HxS 26a4 'Roses' (kernel 7.3.8-hxs on x86_64)
+HxS 26a4 'Roses' localhost
+7.3.8-hxs on x86_64 (tty1)
 hxs login: root
 Password:
-This is HxS 26a4 'Roses'.
-
 The HxS Handbook contains detailed instructions on the system's
 administration, usage and installation:
 
     https://handbook.hxs.juanvel400.com
 
-This message can be changed by editing /etc/motd.
+HxS Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
 root@hxs:~#
 ```

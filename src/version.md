@@ -8,9 +8,10 @@ This Handbook describes HxS version `26a4`, codenamed `Roses`.
 ## `26a4`: What's new since `26a3`
 
 - Dropped sets `suckless` and `suckless-minimal`
-- Replace the set system with `base`, `base-gnu`, and `base-minimal` meta-packages
+- Replaced the set system with `base`, `base-gnu`, and `base-minimal` meta-packages
 - New packages include: `fastfetch`, `help2man`, `hxs-man-pages`, `man-pages-posix`, `xpt.bootstrapper`
-- `bash-5.3`: Patches 001 through 020 from [upstream](https://ftp.gnu.org/gnu/bash/bash-5.3-patches)
+- `bash-5.3`: Patches 001 through 020 from [upstream](https://ftp.gnu.org/gnu/bash/bash-5.3-patches)d
+- Dropped `sbase`, `sinit`, and `ubase`, including their static variants
 
 The following packages have been updated:
 
@@ -49,7 +50,7 @@ This release uses `hxs-base` 0.4.1.
 
 ## Versioning Model
 
-Each HxS release contains an identifier, unlike [Semantic Versioning](https://semver.org), this identifier encodes the year, life cycle, and iteration.
+Each HxS release contains an identifier. Unlike [Semantic Versioning](https://semver.org), this identifier encodes the year, life cycle, and iteration.
 
 Each component of, e.g. `26a4`, means:
 
@@ -59,13 +60,11 @@ Each component of, e.g. `26a4`, means:
 
 Where the life cycle can be:
 
-- `a` for Alpha: An early, experimental iteration of the release, expected and prone to breaking
+- `a` for Alpha: An early, experimental iteration of the release, expected to break
 - `b` for Beta: A feature-complete iteration of the release, less prone to breaking
 - `rc` for Release Candidate: A Beta release that has the potential of becoming a stable release
 
 Stable releases are published once per year with no life cycle or iteration suffix.
-
-A Long-Term-Support (LTS) release is expected every four years, with security backports for up to two more years, this release also doubles as the year's stable release.
 
 ### Example Versions
 
@@ -73,4 +72,3 @@ A Long-Term-Support (LTS) release is expected every four years, with security ba
 - `26b1`: 2026 First Beta
 - `26rc2`: 2026 Second Release Candidate
 - `26`: 2026 Stable
-- `30lts`: 2030 LTS

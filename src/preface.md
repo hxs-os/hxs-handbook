@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 >
-> The HxS Handbook is largely unfinished, prone to inaccuracies, inconsistencies, typos, and potentially misleading information.
+> The HxS Handbook is unfinished and prone to inaccuracies and inconsistencies.
 
 ## 1. Purpose
 
@@ -16,9 +16,9 @@ This book is intended to be followed in the order it was issued, as it walks the
 
 The first chapter, [1. Introduction](./introduction.md), describes the architecture and philosophy of the HxS system, while the second chapter, [2. HxS Version](./version.md), outlines the HxS versioning model and a changelog since the previous version.
 
-The third chapter, [3. Getting HxS](./getting-hxs.md), lists the current methods for obtaining a working HxS system, such as OCI containers or the `hxsbootstrap(1)` utility.
+The third chapter, [3. Getting HxS](./getting-hxs.md), lists the current methods for obtaining a working HxS system, such as OCI containers, ISO images, and the `hxsbootstrap(1)` utility.
 
-The fourth, and most important chapter, [4. Installation Guide](./installation.md), describes how to install HxS in an x86_64 machine.
+The fourth chapter, [4. Installation Guide](./installation.md), describes how to install HxS in an x86_64 machine.
 
 After the fourth chapter, the book can be followed in no specific order.
 
@@ -98,10 +98,8 @@ A sublicense for "HxS Linux" has been applied for.
 
 UNIX® is a registered trademark of The Open Group.
 
-HxS™ is a trademark of juanvel400.
-
 ```
-welcome to HxS 26a4 'Roses'
+welcome to HxS 26a5 'Roses'
 mounting /dev
 mounting /proc
 mounting /sys
@@ -126,8 +124,8 @@ runlevel: 3
  * Starting udev ...                        [ ok ]
  * Starting udev-trigger ...                [ ok ]
 
-HxS 26a4 'Roses' localhost
-7.3.8-hxs on x86_64 (tty1)
+HxS 26a5 'Roses' localhost
+7.4-hxs on x86_64 (tty1)
 hxs login: root
 Password:
 The HxS Handbook contains detailed instructions on the system's
@@ -137,5 +135,5 @@ administration, usage and installation:
 
 HxS Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
-root@hxs:~#
+[root@hxs ~]#
 ```

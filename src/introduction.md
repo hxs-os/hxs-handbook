@@ -1,6 +1,6 @@
 # Introduction
 
-HxS is a `musl`-based Linux distribution for x86_64 UEFI machines, built around its own collection of first-class packages, while additionally providing GNU packages for compatibility and reliability.
+HxS is a `musl`-based Linux distribution for x86_64 machines, built around its own collection of first-class packages, while additionally providing GNU packages for compatibility and reliability.
 
 The [HxS Compared to Other Operating Systems](./comparison.md) chapter compares HxS with other popular operating systems.
 
@@ -10,7 +10,7 @@ The HxS Project embraces a philosophy of correctness, minimalism, and simplicity
 
 ## 2. First Steps
 
-For most users, install HxS using the [Installation Guide](./installation.md), which outlines how to install HxS in most x86_64 UEFI machines.
+For most users, install HxS using the [Installation Guide](./installation.md), which outlines how to install HxS in most x86_64 machines.
 
 The [Getting HxS](./getting-hxs.md) chapter describes various methods of obtaining a built HxS system, such as container images, ISO images, or manual bootstrapping.
 

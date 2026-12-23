@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - add a `26a5` section to `version.md`
+- add missing entries to `version.md`
+
+### Removed
+
+- remove redundant wording from `version.md`
 
 ## [26a4] - 2026-12-22
 

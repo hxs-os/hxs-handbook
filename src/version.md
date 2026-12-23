@@ -7,16 +7,24 @@ This Handbook describes HxS version `26a5`, codenamed `Roses`.
 
 ## `26a5`: What's new since `26a4`
 
+This release focuses on porting major language toolchains, such as `rustc` and `go`, and consolidating the system's base.
+
 - `standard`: Replace `dash` with `mksh` as the default shell
-- Port `nftables`, `libmnl`, `libnftnl`, `libmd`, `libbsd`, and `usc`
+- Port `nftables`, `libmnl`, `libnftnl`, `libmd`, `libbsd`, `usc`, `rustc`, `rust-bindgen`, `rust-mdbook`, `nettle`, `libusb`, `openntpd`, `tcsh`, `pciutils`, and `go`
+- Dropped `sbase`, `sinit`, and `ubase`, including their static variants
+
+The following packages have been updated:
+
+| Package                   | Old Version | New Version |
+| ------------------------- | ----------- | ----------- |
+| `linux`, `linux-firmware` | `7.3.8`     | `7.4`       |
 
 ## `26a4`: What's new since `26a3`
 
 - Dropped sets `suckless` and `suckless-minimal`
 - Replaced the set system with `base`, `base-gnu`, and `base-minimal` meta-packages
 - New packages include: `fastfetch`, `help2man`, `hxs-man-pages`, `man-pages-posix`, `xpt.bootstrapper`
-- `bash-5.3`: Patches 001 through 020 from [upstream](https://ftp.gnu.org/gnu/bash/bash-5.3-patches)d
-- Dropped `sbase`, `sinit`, and `ubase`, including their static variants
+- `bash-5.3`: Patches 001 through 020 from [upstream](https://ftp.gnu.org/gnu/bash/bash-5.3-patches)
 
 The following packages have been updated:
 
@@ -25,7 +33,7 @@ The following packages have been updated:
 | `adam`, `adam.static`     | `0.3.0`      | `0.4.0`      |
 | `automake`                | `1.19`       | `1.20`       |
 | `bc`                      | `1.08.1`     | `1.08.2`     |
-| `ca-certificates`         | `2026.09.05` | `2026.12.03` |
+| `ca-certificates`         | `2026.09.25` | `2026.12.03` |
 | `curl`                    | `8.22.0`     | `8.24.0`     |
 | `expat`                   | `2.10.0`     | `2.11.0`     |
 | `hello`                   | `0.1.3`      | `0.1.5`      |

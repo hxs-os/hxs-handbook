@@ -8,6 +8,7 @@ This Handbook describes HxS version `26a5`, codenamed `Roses`.
 ## `26a5`: What's new since `26a4`
 
 - `standard`: Replace `dash` with `mksh` as the default shell
+- Port `nftables`, `libmnl`, `libnftnl`, `libmd`, `libbsd`, and `usc`
 
 ## `26a4`: What's new since `26a3`
 

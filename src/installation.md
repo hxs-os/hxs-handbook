@@ -246,11 +246,11 @@ ecw /mnt
 >
 > | set        | shell     | package       |
 > | ---------- | --------- | ------------- |
-> | `standard` | `dash(1)` | `dash`        |
+> | `standard` | `mksh(1)` | `mksh`        |
 > | `minimal`  | `dash(1)` | `dash.static` |
 > | `gnu`      | `bash(1)` | `bash`        |
 >
-> The `shush`, `shush.static`, `mksh`, and `zsh` packages provide alternative shells.
+> The `shush`, `shush.static`, `dash`, and `zsh` packages provide alternative shells.
 
 For compatibility with most scripts, symlink the installed shell to `/bin/sh` using `ln(1)`:
 

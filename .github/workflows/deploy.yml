@@ -1,4 +1,4 @@
-name: Deploy the HxS Handbook to Cloudflare Workers
+name: Deploy to Cloudflare Workers
 
 on:
   push:

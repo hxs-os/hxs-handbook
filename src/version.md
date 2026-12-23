@@ -1,9 +1,13 @@
 # HxS Version
 
-This Handbook describes HxS version `26a4`, codenamed `Roses`.
+This Handbook describes HxS version `26a5`, codenamed `Roses`.
 
 > [!NOTE]
-> `26a4` is still a living release, as described in [Introduction # 4. Release Model](./introduction.md#4-release-model).
+> `26a5` is still a living release, as described in [Introduction # 4. Release Model](./introduction.md#4-release-model).
+
+## `26a5`: What's new since `26a4`
+
+- `standard`: Replace `dash` with `mksh` as the default shell
 
 ## `26a4`: What's new since `26a3`
 
@@ -44,7 +48,7 @@ The following packages have been updated:
 
 ## hxs-base
 
-This release uses `hxs-base` 0.4.1.
+This release uses `hxs-base-0.5.0`.
 
 `hxs-base` contains core system files, including `os-release`, `lsb-release`, a set of default licenses, and other files deemed important for the system.
 
@@ -52,11 +56,11 @@ This release uses `hxs-base` 0.4.1.
 
 Each HxS release contains an identifier. Unlike [Semantic Versioning](https://semver.org), this identifier encodes the year, life cycle, and iteration.
 
-Each component of, e.g. `26a4`, means:
+Each component of, e.g. `26a5`, means:
 
 - `26`: The last two digits of the release year, that is, 2026
 - `a`: Short for Alpha
-- `4`: Fourth iteration of the Alpha cycle of the year
+- `5`: Fifth iteration of the Alpha cycle of the year
 
 Where the life cycle can be:
 

@@ -275,7 +275,6 @@ pkgmaintainer="juanvel400 <me@juanvel400.com>"
 pkglicense="MIT"
 pkghomepage="https://swaywm.org/"
 pkgdeps="musl,json-c,wlroots,pango,cairo,wayland,wayland-protocols,pcre2,xkeyboard-config"
-pkgmakedeps="meson,ninja"
 pkgtriggers="man"
 
 build() {

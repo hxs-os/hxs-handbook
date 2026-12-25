@@ -253,8 +253,6 @@ package() {
 
     mkdir -p "$pkgdir/usr/share/shells.d"
     printf "/usr/bin/bash\n/bin/bash\n" >"$pkgdir/usr/share/shells.d/bash"
-
-    rm -f "$pkgdir/usr/share/info/dir"
 }
 ```
 

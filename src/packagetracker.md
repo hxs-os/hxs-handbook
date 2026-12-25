@@ -22,7 +22,7 @@ The `base-devel` meta-package installs build dependencies, fundamental for build
 Install `base-devel` with `xpt(8)`:
 
 ```sh
-xpt -in base-devel
+xpt install base-devel
 ```
 
 > [!TIP]
@@ -31,7 +31,7 @@ xpt -in base-devel
 > Install `base-devel-extra` with `xpt(8)`:
 >
 > ```sh
-> xpt -in base-devel-extra
+> xpt install base-devel-extra
 > ```
 
 Other packages used while building are:
@@ -120,7 +120,7 @@ If a second argument is not provided, `ebs(1)` produces an `.xpt` package under 
 Install the built package using `xpt(8)`:
 
 ```sh
-xpt -if hello-0.1.3.xpt
+xpt install ./hello-0.1.3.xpt
 ```
 
 ## 3. Writing `ebs(5)` formulae

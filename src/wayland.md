@@ -17,7 +17,7 @@
 The `mesa` package provides a much more advanced graphics library.
 
 ```sh
-xpt -in mesa
+xpt install mesa
 ```
 
 > [!NOTE]
@@ -32,7 +32,7 @@ xpt -in mesa
 The `pixman` package provides a CPU-based pixel manipulation and compositing library. It can be used as a software rendering backend by compatible Wayland compositors, install with `xpt(8)`:
 
 ```sh
-xpt -in pixman
+xpt install pixman
 ```
 
 > [!TIP]
@@ -48,13 +48,13 @@ xpt -in pixman
 The `wayland` package provides the base Wayland protocol, install with `xpt(8)`:
 
 ```sh
-xpt -in wayland
+xpt install wayland
 ```
 
 The `wayland-protocols` extends the base `wayland` package by including extra protocols, install `wayland-protocols` with `xpt(8)`:
 
 ```sh
-xpt -in wayland-protocols
+xpt install wayland-protocols
 ```
 
 ## 3. Compositors
@@ -66,7 +66,7 @@ xpt -in wayland-protocols
 Several compositors use `wlroots` as their compositor library, install with `xpt(8)`:
 
 ```sh
-xpt -in wlroots
+xpt install wlroots
 ```
 
 ### 3.1 `dwl`
@@ -78,7 +78,7 @@ xpt -in wlroots
 A Wayland compositor inspired by [`dwm`](https://dwm.suckless.org), install with `xpt(8)`:
 
 ```sh
-xpt -in dwl
+xpt install dwl
 ```
 
 > `dwl` is recommended to be built as a Persistent Build as outlined in [Using PackageTracker # 4. Persistent Builds](./packagetracker.md#4-persistent-builds) as most of its configuration is performed at build time.
@@ -93,7 +93,7 @@ xpt -in dwl
 An i3-compatible Wayland compositor, install with `xpt(8)`:
 
 ```sh
-xpt -in sway
+xpt install sway
 ```
 
 ## 4. XDG Runtime Directories

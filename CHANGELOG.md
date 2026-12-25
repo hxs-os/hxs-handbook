@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add a `26a5` section to `version.md`
 - add missing entries to `version.md`
 
+### Changed
+
+- use the new `xpt(8)` command architecture
+
 ### Removed
 
 - remove redundant wording from `version.md`

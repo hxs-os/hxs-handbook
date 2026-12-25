@@ -10,65 +10,50 @@ HxS provides a package-management suite named `xpt(8)`. It is designed as a rela
 
 ### 1.1 Install a Package File
 
-Install a `.xpt` package using the following flags:
-
-- `-i` (install)
-- `-f <file>` (package file)
+Install an `.xpt` package using the `install` subcommand:
 
 ```sh
-xpt -if hello-0.1.3.xpt
+xpt install hello-0.1.3.xpt
 ```
 
 ### 1.2 Uninstall a Package
 
-Uninstall an installed package using the following flags:
-
-- `-r` (remove)
-- `-p <pkg>` (installed package)
+Uninstall a package using the `remove` subcommand, followed by a list of package names to be removed:
 
 ```sh
-xpt -rp hello
+xpt remove hello libfoo
 ```
 
 ### 1.3 Query a Package
 
-Find information about an installed package using the following flags:
-
-- `-Q` (query)
-- `-p <pkg>` (installed package)
+Find information about an installed package using the `show` subcommand:
 
 ```sh
-xpt -Qp hello
+xpt show hello
 ```
 
 ### 1.4 Get a Package Version
 
-Get the version string of an installed package using the following flags:
-
-- `-g` (get version)
-- `-p <pkg>` (installed package)
+Get the version string of an installed package using the `show` subcommand with the `-V` flag:
 
 ```sh
-xpt -gp hello
+xpt show -V hello
 ```
 
 ### 1.5 Get Package Tree
 
-Get a list of files installed by a package:
-
-- `-t` (tree)
-- `-p <pkg>` (installed package)
+Get a list of files installed by a package using the `show` subcommand with the `-f` flag:
 
 ```sh
-xpt -tp hello
+xpt show -f hello
 ```
 
 ### 1.6 List Installed Packages
 
-List the packages currently installed in the system using the `-l` flag (list):
+List the packages currently installed in the system using the `list` subcommand:
 
 ```sh
-xpt -l
+xpt list
 ```
 
 The output should be similar to this:
@@ -101,32 +86,21 @@ https://main.hxs.juanvel400.com/archive/living/x86_64
 
 ### 2.2 Synchronizing Repositories
 
-Use `xpt -s` to refresh the package databases with the repository indexes:
+Use the `sync` subcommand to refresh the package databases with the repository indexes:
 
 ```sh
-xpt -s
+xpt sync
 ```
 
 ### 2.3 Installing a Network Package
 
-Install a network package using the following flags:
-
-- `-i` (install)
-- `-n <pkg>` (network package)
+Install a network package by specifying its name to the `install` subcommand:
 
 ```sh
-xpt -in hello
+xpt install hello
 ```
 
-### 2.4 Querying a Network Package
-
-Unlike `-Qp`, `-Qn` only shows the package name, version, and architecture.
-
-```sh
-xpt -Qn hello
-```
-
-> `-gn` is not supported for network packages
+`xpt(8)` will automatically resolve its name to a package in the network.
 
 ## 3. Extras
 
@@ -138,7 +112,7 @@ It is used by `hxsbootstrap(1)` to bootstrap packages.
 
 ### 3.2 Quiet Output
 
-Use the `-q` flag to suppress most informative output, errors are still shown.
+Use the `-q` flag to suppress most informative output in the `install` and `remove` subcommands, errors are still shown.
 
 ### 3.3 `NO_COLOR`
 

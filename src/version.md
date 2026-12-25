@@ -9,15 +9,15 @@ This Handbook describes HxS version `26a5`, codenamed `Roses`.
 
 This release focuses on porting major language toolchains, such as `rustc` and `go`, and consolidating the system's base.
 
-- `standard`: Replace `dash` with `mksh` as the default shell
-- Port `nftables`, `libmnl`, `libnftnl`, `libmd`, `libbsd`, `usc`, `rustc`, `rust-bindgen`, `rust-mdbook`, `nettle`, `libusb`, `openntpd`, `tcsh`, `pciutils`, and `go`
+- `standard`: Replaced `dash` with `mksh` as the default shell
+- Ported `nftables`, `libmnl`, `libnftnl`, `libmd`, `libbsd`, `usc`, `rustc`, `rust-bindgen`, `rust-mdbook`, `nettle`, `libusb`, `openntpd`, `tcsh`, `pciutils`, `go`, `libgpg-error`, and `libgcrypt`
 - Dropped `sbase`, `sinit`, and `ubase`, including their static variants
 
 The following packages have been updated:
 
-| Package                   | Old Version | New Version |
-| ------------------------- | ----------- | ----------- |
-| `linux`, `linux-firmware` | `7.3.8`     | `7.4`       |
+| Package                  | Old Version | New Version |
+| ------------------------ | ----------- | ----------- |
+| `linux`, `linux-headers` | `7.3.8`     | `7.4`       |
 
 ## `26a4`: What's new since `26a3`
 
@@ -28,19 +28,19 @@ The following packages have been updated:
 
 The following packages have been updated:
 
-| Package                   | Old Version  | New Version  |
-| ------------------------- | ------------ | ------------ |
-| `adam`, `adam.static`     | `0.3.0`      | `0.4.0`      |
-| `automake`                | `1.19`       | `1.20`       |
-| `bc`                      | `1.08.1`     | `1.08.2`     |
-| `ca-certificates`         | `2026.09.25` | `2026.12.03` |
-| `curl`                    | `8.22.0`     | `8.24.0`     |
-| `expat`                   | `2.10.0`     | `2.11.0`     |
-| `hello`                   | `0.1.3`      | `0.1.5`      |
-| `linux`, `linux-firmware` | `7.3.4`      | `7.3.8`      |
-| `openssl`                 | `4.0.3`      | `4.1.1`      |
-| `patch`                   | `2.8`        | `2.8.1`      |
-| `xz`                      | `5.8.4`      | `5.8.5`      |
+| Package                  | Old Version  | New Version  |
+| ------------------------ | ------------ | ------------ |
+| `adam`, `adam.static`    | `0.3.0`      | `0.4.0`      |
+| `automake`               | `1.19`       | `1.20`       |
+| `bc`                     | `1.08.1`     | `1.08.2`     |
+| `ca-certificates`        | `2026.09.25` | `2026.12.03` |
+| `curl`                   | `8.22.0`     | `8.24.0`     |
+| `expat`                  | `2.10.0`     | `2.11.0`     |
+| `hello`                  | `0.1.3`      | `0.1.5`      |
+| `linux`, `linux-headers` | `7.3.4`      | `7.3.8`      |
+| `openssl`                | `4.0.3`      | `4.1.1`      |
+| `patch`                  | `2.8`        | `2.8.1`      |
+| `xz`                     | `5.8.4`      | `5.8.5`      |
 
 ## `26a3`: What's new since `26a2`
 

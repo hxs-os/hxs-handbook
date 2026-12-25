@@ -41,17 +41,14 @@ ping -c 3 main.hxs.juanvel400.com
 Synchronize the `xpt(8)` package database:
 
 ```sh
-xpt -s
+xpt sync
 ```
 
 The live system comes with a featureful set of packages expected to cover most systems, if a package is missing, use `xpt(8)` to install it:
 
 ```sh
-xpt -in PACKAGE
+xpt install package1 package2 ...
 ```
-
-> [!NOTE]
-> `xpt(8)` only accepts one package for each call, which means that to install multiple packages, one must run `xpt -in` individually for each package.
 
 ## 2. Partitioning
 
@@ -277,8 +274,8 @@ chsh -s /bin/dash root
 > To obtain a network-enabled `xpt`, exit the `chroot` environment as outlined in [6. Reboot](./installation.md#6-reboot), then use the following command to uninstall `xpt.static` and install the standard `xpt`:
 >
 > ```sh
-> xpt -d /mnt -rp xpt.static
-> xpt -d /mnt -in xpt
+> xpt remove -d /mnt xpt.static
+> xpt install -d /mnt xpt
 > ```
 >
 > Alternatively, the `xpt.bootstrapper` package provides a statically-linked `xpt`, with networking support enabled.
@@ -295,7 +292,7 @@ chsh -s /bin/dash root
 Synchronize the `xpt(8)` Package Database:
 
 ```sh
-xpt -s
+xpt sync
 ```
 
 ### 4.4 The `/etc/inittab` File
@@ -332,7 +329,7 @@ vim /etc/inittab
 > Install `vim(1)` with `xpt(8)`:
 >
 > ```sh
-> xpt -in vim
+> xpt install vim
 > ```
 
 ### 4.5 OpenRC
@@ -349,7 +346,7 @@ As described in [System Initialization & Service Management # 2. Service Managem
 Install with `xpt(8)`:
 
 ```sh
-xpt -in openrc
+xpt install openrc
 ```
 
 #### 4.5.1 Integrating with `adam`
@@ -376,7 +373,7 @@ st::shutdown:/usr/sbin/openrc shutdown
 The `eudev` package provides a standalone device manager, install with `xpt(8)`:
 
 ```sh
-xpt -in eudev
+xpt install eudev
 ```
 
 Enable at boot using `rc-update(8)`:
@@ -409,7 +406,7 @@ Install suitable network packages (e.g. `dhcpcd`), as the base system does not p
 > Install `dhcpcd` with `xpt(8)`:
 >
 > ```sh
-> xpt -in dhcpcd
+> xpt install dhcpcd
 > ```
 >
 > To execute the DHCP client (`dhcpcd(8)`) on boot, enable the service with `rc-update(8)`
@@ -494,7 +491,7 @@ passwd root
 The `linux` package contains the kernel, install it using `xpt(8)`:
 
 ```sh
-xpt -in linux
+xpt install linux
 ```
 
 ### 5.2 Installing a Bootloader

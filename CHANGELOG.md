@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - use the new `xpt(8)` command architecture
+- specify details about `standard` more accurately
 
 ### Removed
 

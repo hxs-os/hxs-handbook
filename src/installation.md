@@ -11,7 +11,7 @@ The Live Installer Image is based on HxS GNU, extended with the `efi` subset.
 **Programs & Packages**:
 
 - `ip(8)` from `iproute2`
-- `ping(1)` from `inetutils`
+- `ping(1)` from the `system:iputils` provider (`inetutils` or `iputils`)
 - `dhcpcd(8)` from `dhcpcd`
 
 The HxS Live System assumes an active internet connection; currently Wi-Fi is not supported.
@@ -182,7 +182,7 @@ hxsbootstrap \
     -x \
     -d /mnt \
     -s standard \
-    -S grub-efi -S vim \
+    -S grub-efi -S vim -S base-metal \
     -v living
 ```
 
@@ -193,6 +193,9 @@ hxsbootstrap \
 - `-s standard`: Use the `standard` (`base`) base system
 - `-v living`: Use the `living` channel
 - `-S grub-efi -S vim`: extra packages to install
+- `-S base-metal`: The `base-metal` package includes a set of packages used to work with bare metal systems
+
+Ensure to also install firmware packages needed by the machine, such as `linux-firmware-intel`.
 
 The following table specifies the base systems used by `hxsbootstrap(1)`:
 
@@ -212,7 +215,7 @@ The following table specifies the base systems used by `hxsbootstrap(1)`:
 **Programs & Packages**:
 
 - `ecw(8)` from `xpt`
-- `cp(1)`, `chroot(1)` from the `system:coreutils` provider (`coreutils`, `sbase`, `pxbase`)
+- `cp(1)`, `chroot(1)` from the `system:coreutils` provider (`coreutils` or `pxbase`)
 
 First, copy the `/etc/resolv.conf` file from the live system using `cp(1)`:
 
@@ -301,7 +304,7 @@ xpt sync
 
 - `adam(8)` from `adam`
 - `cp(1)` from the `system:coreutils` provider (`coreutils`, `sbase`, `pxbase`)
-- `vim(1)` from `vim`
+- `vi(1)` from `openvi`
 - `nano(1)` from `nano`
 - `xpt(8)` from `xpt`
 
@@ -320,17 +323,11 @@ cp /usr/share/adam/examples/inittab /etc/inittab
 Use the editor provided by the system to modify `/etc/inittab`:
 
 ```sh
-vim /etc/inittab
+vi /etc/inittab
 ```
 
 > [!NOTE]
-> The `gnu` set provides the `nano(1)` editor by default, on other sets, `vim` is recommended.
->
-> Install `vim(1)` with `xpt(8)`:
->
-> ```sh
-> xpt install vim
-> ```
+> The `gnu` set provides the `nano(1)` editor by default, whereas the `standard` set provides `vi(1)`.
 
 ### 4.5 OpenRC
 

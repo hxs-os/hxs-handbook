@@ -110,7 +110,7 @@ mounting /dev/shm
 mounting /sys/firmware/efi/efivars
 runlevel: 3
 
-   OpenRC 0.64.1 is starting up HxS (x86_64)
+   OpenRC 0.64.4 is starting up HxS (x86_64)
 
  * /proc is already mounted                 [ ok ]
  * Caching service dependencies             [ ok ]
